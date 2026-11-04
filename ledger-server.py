@@ -146,12 +146,16 @@ class Handler(BaseHTTPRequestHandler):
         if since <= 0:
             since = int(datetime.datetime.now().timestamp()) - 90 * 86400
 
+        # pending=1 also returns not-yet-posted charges (flagged "pending");
+        # the register shows them as unchecked rows until they post.
+        want_pending = qs.get("pending", ["0"])[0] == "1"
+
         parts = urlsplit(access_url)
         auth = base64.b64encode(("%s:%s" % (parts.username, parts.password)).encode()).decode()
         netloc = parts.hostname + (":%d" % parts.port if parts.port else "")
         base = urlunsplit((parts.scheme, netloc, parts.path.rstrip("/"), "", ""))
         req = urllib.request.Request(
-            "%s/accounts?start-date=%d" % (base, since),
+            "%s/accounts?start-date=%d%s" % (base, since, "&pending=1" if want_pending else ""),
             headers={
                 "Authorization": "Basic %s" % auth,
                 # SimpleFIN Bridge sits behind Cloudflare, which 403s
@@ -161,7 +165,7 @@ class Handler(BaseHTTPRequestHandler):
             },
         )
         try:
-            with urllib.request.urlopen(req, timeout=25) as resp:
+            with urllib.request.urlopen(req, timeout=60) as resp:
                 body = resp.read()
         except urllib.error.HTTPError as exc:
             return self._json(exc.code, {"error": "bank sync failed: %s" % exc.reason})
@@ -187,6 +191,8 @@ class Handler(BaseHTTPRequestHandler):
                         "amount": t.get("amount"),
                         "payee": t.get("payee") or t.get("description") or "",
                         "memo": t.get("memo") or "",
+                        "pending": bool(t.get("pending")),
+                        "transactedAt": t.get("transacted_at"),
                     }
                     for t in a.get("transactions", [])
                 ],

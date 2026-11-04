@@ -32,6 +32,11 @@ iterated. Same story as my
 - **Bank sync** via [SimpleFIN Bridge](https://beta-bridge.simplefin.org/)
   (optional): pulls real transactions, clears what matches, adds what's
   missing (categorized from that payee's history), and leaves mismatches visible instead of papering over them
+- Pending card charges come through the sync as unchecked "pending" rows and
+  are swapped for the posted charge when it lands. Each synced account tab
+  shows the bank's balance next to the ledger's, and a gap gets explained
+  (pending swipes, possible duplicates) instead of being plugged with an
+  adjustment
 - A manual reconcile (type in the bank's balance) as a fallback
 - **Envelope budget** (YNAB4-style) for one account: assign money to
   categories each month, leftovers roll over, overspending comes out of next
@@ -41,6 +46,11 @@ iterated. Same story as my
 - Keyboard-first entry: a new transaction opens straight into Payee, Tab
   accepts the top payee/category suggestion and moves on, and a repeat payee
   fills in the category it was last given
+- **Reports, Income and Spending pages** in the same tab: budget vs actual,
+  money in/out by month, a 12-month balance forecast, income by source, and a
+  spending donut that drills from group → category → transactions. Click a
+  transaction to jump to it in the register, and Back to return. Read-only, so
+  a report page can never overwrite your data
 - Payee → category auto-guessing, duplicate detection, a spending chart,
   one-step undo, payee filter, arithmetic in amount fields (`750-350`)
 - A separate retirement projection page (401k-style accounts with employer

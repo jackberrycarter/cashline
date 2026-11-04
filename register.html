@@ -33,6 +33,10 @@ html,body{height:100%;margin:0}
 }
 #root *{box-sizing:border-box;margin:0;padding:0}
 .tabbal{font-weight:600;margin-left:.35em}
+#root .tabdim{font-weight:400;opacity:.75;margin-left:.35em}
+#root .tabbal.taboff,#root .taboff{color:#ffc247}
+#root button.on .tabbal.taboff,#root button.on .taboff{color:#8a5300}
+#root .tabgap{font-size:.85em;font-weight:600;margin-left:.3em}
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
 
 .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;
@@ -66,6 +70,77 @@ html,body{height:100%;margin:0}
 .budget .bfoot{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
 .budget #bNewCat{width:26em}
 .budget .warnish{border-color:#c98a1b}
+#root .budget .binc{margin-bottom:6px}
+#root .budget .binc td{padding:2px 8px}
+#root .budget .binc .bauto{color:var(--dim)}
+#root .budget input.bexp{width:7.5em;text-align:right}
+#root .reports .rp-pie{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+#root .reports.incpage .rp-pie{gap:48px;margin-top:10px}
+#root .reports.incpage .rp-pie .rp-table{font-size:calc(var(--fs) + 8px)}
+#root .reports.incpage .rp-pie .rp-table td{padding:8px 18px}
+#root .reports.incpage .rp-pie .sw{width:18px;height:18px;vertical-align:-2px;margin-right:12px}
+#root .reports.incpage .rp-pie .rp-ctr{font-size:calc(var(--fs) + 22px)}
+#root .reports.incpage .rp-pie .rp-ctr2{font-size:calc(var(--fs) + 2px)}
+#root .reports.incpage .rp-note{font-size:var(--fs)}
+#root .reports.incpage tr[data-isrc]{cursor:pointer}
+#root .reports.incpage tr[data-isrc]:hover td{background:var(--hoverwash)}
+#root .reports.incpage tr[data-isrc].sel td{background:var(--hoverwash);font-weight:700}
+#root .reports.incpage tr[data-isrc]:focus-visible{outline:2px solid var(--s1);outline-offset:-2px}
+#root .reports.incpage [data-tipset=inc] path,#root .reports.incpage [data-tipset=sp] path[data-ssel]{cursor:pointer}
+#root .pendtag{display:inline-block;margin-left:8px;padding:0 6px;border:1px solid var(--dim);border-radius:9px;color:var(--dim);font-size:calc(var(--fs) - 1px);font-weight:600;vertical-align:1px}
+#root .reports.incpage .sp-crumb{display:flex;align-items:center;gap:8px;font-size:calc(var(--fs) + 4px);font-weight:600}
+#root .reports.incpage .sp-crumb a{color:var(--s1);cursor:pointer;text-decoration:underline}
+#root .reports.incpage .inc-list{margin-top:18px;max-width:1100px}
+#root .reports.incpage .inc-list h3{margin:0 0 6px;font-size:calc(var(--fs) + 4px)}
+#root .reports.incpage .inc-list .rp-table{width:100%;font-size:calc(var(--fs) + 2px)}
+#root .reports.incpage .inc-list .rp-table td,#root .reports.incpage .inc-list .rp-table th{padding:6px 12px}
+#root .reports.incpage .inc-list .rp-table th{font-size:inherit;color:var(--dim)}
+#root .reports.incpage .inc-list .rp-table td.memo{text-align:left;color:var(--dim)}
+#root .reports.incpage .rp-month{font-size:calc(var(--fs) + 4px)}
+#root .reports .rp-pie .rp-table{margin-top:0;width:auto;min-width:300px;flex:0 0 auto}
+#root .reports .rp-pie .rp-ctr{font-size:calc(var(--fs) + 4px);font-weight:700}
+#root .reports .rp-pie .rp-table td{border-bottom:0;padding:3px 12px}
+#root .reports .rp-pie .sw{margin-right:8px}
+#root{--s4:#eda100;--s5:#e87ba4;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--trk:#cde2fb;--crit:#d03b3b;--up:#006300;--hoverwash:rgba(42,120,214,.07)}
+#root.dark{--s4:#c98500;--s5:#d55181;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--trk:#184f95;--crit:#d03b3b;--up:#0ca30c;--hoverwash:rgba(57,135,229,.10)}
+#root .reports{flex:1;overflow:auto;padding:16px 24px 40px}
+#root .reports .rp-top{display:flex;align-items:baseline;gap:12px;max-width:1100px}
+#root .reports .rp-top h2{margin:0}
+#root .reports .rp-top .nav{display:flex;gap:6px;flex-wrap:wrap}
+#root .reports .rp-top .nav button.on{cursor:default}
+#root .reports.incpage .inc-list tr[data-tid]{cursor:pointer}
+#root .reports.incpage .inc-list tr[data-tid]:hover td{background:var(--hoverwash)}
+#root .reports.incpage .inc-list tr[data-tid]:focus-visible{outline:2px solid var(--s1);outline-offset:-2px}
+#root .reports .grow{flex:1}
+#root .reports section{max-width:1100px;margin-top:22px;padding:14px 0;border-top:1px solid var(--line)}
+#root .reports .rp-h{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+#root .reports .rp-h h3{margin:0}
+#root .reports .rp-month{display:flex;align-items:center;gap:8px;font-weight:600}
+#root .reports .rp-key{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;color:var(--dim);margin:4px 0 6px;font-size:calc(var(--fs) - 1px)}
+#root .reports .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:-8px;vertical-align:-1px}
+#root .reports .rp-svg{display:block;overflow:visible}
+#root .reports .rp-svg text{font-family:inherit;fill:var(--text)}
+#root .reports .rp-lab{font-size:var(--fs)}
+#root .reports .rp-svg .rp-halo{paint-order:stroke;stroke:var(--row);stroke-width:5px;stroke-linejoin:round}
+#root .reports .rp-val{font-size:calc(var(--fs) - 1px);font-weight:600;font-variant-numeric:tabular-nums}
+#root .reports .rp-svg .rp-dim,.reports .rp-svg .rp-tick{fill:var(--dim);font-weight:400}
+#root .reports .rp-tick{font-size:calc(var(--fs) - 2px);font-variant-numeric:tabular-nums}
+#root .reports .rp-svg .rp-up{fill:var(--up)}
+#root .reports .rp-svg .rp-down{fill:var(--neg)}
+#root .reports .rp-grid{stroke:var(--line);stroke-width:1}
+#root .reports .rp-base{stroke:var(--dim);stroke-width:1}
+#root .reports .rp-cross{stroke:var(--dim);stroke-width:1}
+#root .reports .rp-note{color:var(--dim);font-size:calc(var(--fs) - 2px);margin-top:4px}
+#root .reports .rp-empty{color:var(--dim);padding:18px 0}
+#root .reports details{margin-top:6px;color:var(--dim)}
+#root .reports summary{cursor:pointer;font-size:calc(var(--fs) - 2px)}
+#root .reports .rp-table{border-collapse:collapse;margin-top:6px;color:var(--text);font-variant-numeric:tabular-nums}
+#root .reports .rp-table th,.reports .rp-table td{padding:2px 12px;text-align:right;border-bottom:1px solid var(--line)}
+#root .reports .rp-table th:first-child,.reports .rp-table td:first-child{text-align:left}
+#root .rp-tip{position:fixed;display:none;pointer-events:none;z-index:50;background:var(--row);color:var(--text);
+  border:1px solid var(--line);border-radius:6px;padding:7px 10px;box-shadow:0 4px 14px rgba(0,0,0,.18);
+  font-size:calc(var(--fs) - 1px);line-height:1.45;font-variant-numeric:tabular-nums}
+#root .rp-tip .rp-tt{color:var(--dim);margin-bottom:2px}
 #root .pfilt input{width:10em}
 #root .pfilt input.active{border-color:#3d7fd6;box-shadow:0 0 0 1px #3d7fd6}
 #root .filtbar{padding:4px 10px;background:var(--bar);color:#e4e7ea;font-size:calc(var(--fs) - 2px);
@@ -205,6 +280,14 @@ td input,td select{width:100%;padding:1px 3px}
 .reco .rc-diff{margin:9px 0;font-size:calc(var(--fs) - 2px);color:var(--text);line-height:1.4}
 .reco .rc-diff.ok{color:#2f7d32}
 .reco .rc-btns{display:flex;justify-content:flex-end;gap:6px;margin-top:2px}
+#root .reco .rc-dups{margin:9px 0 4px;padding-top:7px;border-top:1px solid var(--calline)}
+#root .reco .rc-gap{margin:9px 0 4px;padding-top:7px;border-top:1px solid var(--calline);font-size:calc(var(--fs) - 2px);line-height:1.4}
+#root .reco .rc-gap.old b{color:#c62828}
+#root .reco .rc-wl{max-height:140px;overflow:auto;margin-top:2px}
+#root .reco .rc-gap .rc-dh{margin-top:6px}
+#root .reco .rc-dh{font-size:calc(var(--fs) - 2px);color:var(--dim);margin-bottom:2px}
+#root .reco .rc-dl{max-height:180px;overflow:auto}
+#root .reco .rc-dups .sf-opt{align-items:flex-start;font-size:calc(var(--fs) - 2px);margin:5px 0}
 .reco .rc-btns button.go{background:#2f7d32;color:#fff;border-color:#2f7d32}
 
 @media(prefers-reduced-motion:reduce){#root *{transition:none!important}}
@@ -213,6 +296,19 @@ td input,td select{width:100%;padding:1px 3px}
 <script>
 (function(){
 const ROOT=document.getElementById('root');
+/* /#reports opens the read-only Reports view instead of the register, and
+   /#income the read-only Income page (same read-only rules). */
+const INCOME_PAGE=location.hash==='#income', SPEND_PAGE=location.hash==='#spending';
+const REPORTS=location.hash==='#reports'||INCOME_PAGE||SPEND_PAGE;
+/* /#txn=<id>: open the register on that transaction (from a report list). */
+const TXN_JUMP=(m=>m?decodeURIComponent(m[1]):null)(location.hash.match(/^#txn=(.+)$/));
+/* All the pages live in this one tab. Switching = change the hash and reload
+   (the page mode is fixed at load, which is what keeps report pages
+   read-only). Back/Forward work the same way. Report drill-down state rides
+   sessionStorage so coming back from a transaction lands where you were. */
+const PAGES=[['','Ledger'],['#reports','Reports'],['#income','Income'],['#spending','Spending']];
+const ss={get(k){try{return JSON.parse(sessionStorage.getItem('ledger.'+k))}catch(e){return null}},
+  set(k,v){try{sessionStorage.setItem('ledger.'+k,JSON.stringify(v))}catch(e){}}};
 const $=s=>ROOT.querySelector(s);
 const KEY='ledger_v3';
 
@@ -285,7 +381,7 @@ let uid=Date.now(), seq=0;
 const nid=()=>'x'+(++uid).toString(36);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const CATS=['Income','Transfer','Monthly Bills: Rent/Mortgage','Monthly Bills: Electricity',
+const CATS=['Income','Income: Paycheck','Income: Partner','Income: Other','Transfer','Monthly Bills: Rent/Mortgage','Monthly Bills: Electricity',
  'Monthly Bills: Natural Gas/Propane/Oil','Monthly Bills: Water','Monthly Bills: Internet',
  'Monthly Bills: Cable TV','Monthly Bills: Phone','Monthly Bills: Car Payment',
  'Monthly Bills: Subscriptions','Monthly Bills: Homelab','Monthly Bills: Debt Payments',
@@ -319,6 +415,36 @@ const histCatFor=(payee,skipId,dir)=>{
   });
   return best?best.cat:(dir==='in'?null:autoCatFor(payee));
 };
+/* Category for a row the bank sync is about to add. Payees are compared
+   loosely (case, spaces and punctuation ignored, so the bank's "DailyPay"
+   finds your "Daily Pay" rows), newest same-direction row wins, so any
+   category you fix by hand is what the next sync uses. Payees never seen
+   before fall back to SYNC_CAT_RULES ([regex on "payee memo", direction,
+   category]). Reconciliation rows never teach anything. */
+/* No balance adjustments (2026-11-03). A gap gets explained, never
+   plugged: every lump adjustment turned into a double count once the real
+   charge posted, which made the next gap. See gapHTML(). */
+const SYNC_CAT_RULES=[
+  [/payroll|direct dep/i,'in','Income: Paycheck'],
+  [/walmart|wal-mart|kroger|safeway|costco|chevron|shell oil/i,'out','Everyday Expenses: Groceries/Gas'],
+  [/amazon|hardware/i,'out','Everyday Expenses: Household'],
+  [/netflix|hulu|spotify|peacock|paramount|plex|disney/i,'out','Monthly Bills: Subscriptions'],
+  [/playstation|blizzard|steam/i,'out','Everyday Expenses: Video Games/PlayStation'],
+];
+const normPayee=p=>String(p||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function syncCatFor(payee,memo,dir){
+  const k=normPayee(payee);
+  let best=null;
+  if(k) S.txns.forEach(x=>{
+    if(!x.cat||x.cat==='Uncategorized'||normPayee(x.payee)!==k) return;
+    if(((+x.inflow||0)>0?'in':'out')!==dir) return;
+    if(!best||x.date>best.date||(x.date===best.date&&(x.ord||0)>(best.ord||0))) best=x;
+  });
+  if(best&&CATS.includes(best.cat)) return best.cat;
+  const hay=`${payee||''} ${memo||''}`;
+  const hit=SYNC_CAT_RULES.find(([re,d,c])=>d===dir&&re.test(hay)&&CATS.includes(c));
+  return hit?hit[2]:null;
+}
 /* Payee suggestions: prefix matches before substring matches, then the
    most-used payees first. */
 const payeeSuggest=(q,skipId)=>{
@@ -377,7 +503,8 @@ function dates(r){
   const floor=parse(TODAY());
   const wanted=r.start?parse(r.start):floor;
   const start=wanted>floor?wanted:floor;   // never generate before today, regardless
-  const end=parse(S.horizon), out=[];
+  // r.end (optional, data-only): a payoff date - nothing is generated after it
+  const end=parse(r.end&&r.end<S.horizon?r.end:S.horizon), out=[];
   if(end<start) return out;
   if(r.freq==='weekdays'){
     const d=new Date(start);
@@ -415,7 +542,7 @@ function dates(r){
    branch below. */
 function makeRow(r,d,acct,outflow,inflow,xferId){
   const row={id:nid(),ruleId:r.id,cycle:d,ord:seq++,date:d,acct,payee:r.payee,
-    cat:isXferRule(r)?'Transfer':r.cat,memo:r.memo||'',outflow,inflow,cleared:false};
+    cat:isXferRule(r)?((acct===r.acct?r.outCat:r.inCat)||'Transfer'):r.cat,memo:r.memo||'',outflow,inflow,cleared:false};
   if(xferId) row.xferId=xferId;
   return row;
 }
@@ -549,9 +676,9 @@ function computeDupSet(rows){
   const dup=new Set();
   const EXPECT={weekly:7,biweekly:14,monthly:27,lastday:27,weekdays:1};
   const byRule={};
-  rows.forEach(r=>{ if(r.ruleId) (byRule[r.ruleId]=byRule[r.ruleId]||[]).push(r); });
-  Object.entries(byRule).forEach(([rid,list])=>{
-    const rule=S.rules.find(x=>x.id===rid);
+  rows.forEach(r=>{ if(r.ruleId){ const k=r.ruleId+'|'+r.acct; (byRule[k]=byRule[k]||[]).push(r); } });
+  Object.entries(byRule).forEach(([k,list])=>{
+    const rid=k.split('|')[0], rule=S.rules.find(x=>x.id===rid);
     const base=rule?(EXPECT[rule.freq]||14):6;
     const thresh=Math.max(2,base/2);
     list.sort((a,b)=>a.date<b.date?-1:1);
@@ -582,6 +709,28 @@ function computeDupSet(rows){
 /* Every account tab shows its checked-box balance, so the current amount is
    visible without switching to it. Cleared rows only - future generated
    deposits don't count. */
+/* Tab balance (2026-11-03): an account that syncs shows the bank's balance
+   from its last sync (pending charges already taken out - the real
+   spendable number) next to the ledger's checked balance. If they differ,
+   the ledger number turns amber and the gap is shown. Accounts that never
+   synced keep the plain checked balance. */
+function tabBalHTML(a){
+  const led=clearedBalOf(a);
+  if(a.bankBal==null) return `<span class="tabbal num">${money(led)}</span>`;
+  const d=Math.round((led-a.bankBal)*100)/100, off=Math.abs(d)>=0.005;
+  const stale=a.bankAt&&a.bankAt<TODAY()?` <span class="tabdim">(${fmtD(a.bankAt).slice(0,5)})</span>`:'';
+  return `<span class="tabdim">Bank${stale}</span> <span class="tabbal num">${money(a.bankBal)}</span>
+    <span class="tabdim">&middot; Ledger</span> <span class="tabbal num${off?' taboff':''}">${money(led)}</span>${off?` <span class="taboff tabgap">${d>0?'+':'&minus;'}${money(Math.abs(d)).slice(0)}</span>`:''}`;
+}
+function tabTitle(a){
+  if(a.bankBal==null) return '';
+  const d=Math.round((clearedBalOf(a)-a.bankBal)*100)/100;
+  const t=`Bank = what the bank said at the last sync (${a.bankAt?fmtD(a.bankAt):'?'}), pending charges already taken out - your real spendable amount. Ledger = your checked rows.`
+    +(Math.abs(d)<0.005?' They match.':d>0
+      ?` The ledger is ${money(d)} higher: a pending charge you haven't entered, or something missing. Sync explains it.`
+      :` The ledger is ${money(-d)} lower: something checked that hasn't come out, or a duplicate. Sync explains it.`);
+  return ` title="${esc(t)}"`;
+}
 function clearedBalOf(a){
   return (+a.opening||0)+S.txns.filter(t=>t.acct===a.id&&t.cleared)
     .reduce((s,t)=>s+(+t.inflow||0)-(+t.outflow||0),0);
@@ -603,7 +752,7 @@ function render(){
   const curAcct=both?null:S.accounts.find(a=>a.id===S.filter);
   const lockDate=curAcct?curAcct.reconciledThrough:null;
   const hiddenCount=lockDate&&!S.showReconciled ? rows.filter(r=>r.date<=lockDate&&r.cleared).length : 0;
-  const lockRows=lockDate&&!S.showReconciled ? rows.filter(r=>!(r.date<=lockDate&&r.cleared)) : rows;
+  const lockRows=lockDate&&!S.showReconciled ? rows.filter(r=>!(r.date<=lockDate&&r.cleared)||r.id===revealId) : rows;
   const pq=payeeQ.trim().toLowerCase();
   /* catQ (budget panel's "Uncategorized" link) looks past the reconcile lock -
      the point is to find every one of those rows. */
@@ -616,7 +765,7 @@ function render(){
   ROOT.innerHTML=`
   ${store.ok?'':`<div class="warnbar">Not saving right now. Changes will be lost on reload. Hit <b>Export</b> to keep a copy.</div>`}
   <div class="bar">
-    ${S.accounts.map(a=>`<button class="${S.filter===a.id?'on':''}" data-f="${a.id}">${esc(a.name)} <span class="tabbal num">${money(clearedBalOf(a))}</span></button>`).join('')}
+    ${S.accounts.map(a=>`<button class="${S.filter===a.id?'on':''}" data-f="${a.id}"${tabTitle(a)}>${esc(a.name)} ${tabBalHTML(a)}</button>`).join('')}
     <button class="${both?'on':''}" data-f="all">${S.accounts.length>2?'All':'Both'}</button>
     <button id="acctBtn" class="mini" title="Start tracking another account (savings, 401k, a new card...)">+ Account</button>
     <button id="add">+ Add a transaction</button>
@@ -641,6 +790,9 @@ function render(){
     <button id="toggleReconciled" class="mini">${S.showReconciled?'Hide again':'Show reconciled'}</button>
     <button id="clearLock" class="mini" title="Wrong date? Undo the lock entirely.">Clear lock</button></div>`:''}
 
+  ${jumpFrom?`<div class="filtbar">Opened from ${esc((PAGES.find(p=>p[0]===jumpFrom)||[0,'Reports'])[1])}
+    <button id="jumpBack" class="mini">&larr; Back to ${esc((PAGES.find(p=>p[0]===jumpFrom)||[0,'Reports'])[1])}</button>
+    <button id="jumpX" class="mini">Dismiss</button></div>`:''}
   ${catQ?`<div class="filtbar">${esc(catQ.cat)} in ${ymLabel(catQ.month)}: ${visRows.length} row${visRows.length===1?'':'s'}
     &middot; out ${money(fOut)} &middot; in ${money(fIn)} <button id="catQx" class="mini">Show everything</button></div>`:''}
   ${pq?`<div class="filtbar">Payee filter &ldquo;${esc(payeeQ.trim())}&rdquo;: ${visRows.length} row${visRows.length===1?'':'s'}
@@ -680,6 +832,9 @@ function render(){
     <button id="rules" class="${S.showRules?'on':''}">Recurring</button>
     <button id="chartBtn" class="${S.showChart?'on':''}">Chart</button>
     <button id="budgetBtn" class="${S.showBudget?'on':''}">Budget</button>
+    <button id="reportsBtn" title="Charts">Reports</button>
+    <button id="incomeBtn" title="Income by source">Income</button>
+    <button id="spendBtn" title="Spending by category">Spending</button>
     <span class="saveto">${store.mode==='server'?'Saving to server':'Saving in this browser'}</span>
     <span class="grow"></span>
     <span><span class="k">Cleared Balance</span>
@@ -728,7 +883,7 @@ function row(r,i,rows,both,dupSet){
   return `<tr class="${i%2?'alt':''} ${past?'past':''} ${now?'nowline':''} ${r.id===selId?'sel':''}" data-id="${r.id}">
     <td><span class="datewrap"><span class="cell num" data-e="date">${fmtD(r.date)}</span></span></td>
     ${both?`<td class="dim"><span class="cell" data-e="acct">${esc(acctNm(r.acct))}</span></td>`:''}
-    <td><span class="cell ${isDup?'dup':''}" data-e="payee" title="${isDup?'Looks like a possible duplicate - check it':''}">${esc(r.payee)}</span></td>
+    <td><span class="cell ${isDup?'dup':''}" data-e="payee" title="${isDup?'Looks like a possible duplicate - check it':''}">${esc(r.payee)}</span>${r.sfPending?'<span class="pendtag" title="Pending at the bank - sync ticks it (or replaces it) when it posts">pending</span>':''}</td>
     <td><span class="cell" data-e="cat">${esc(r.cat)}</span></td>
     <td class="dim"><span class="cell" data-e="memo">${esc(r.memo||'')}</span></td>
     <td class="r num"><span class="cell" data-e="outflow">${plain(r.outflow)}</span></td>
@@ -845,6 +1000,13 @@ function wireChartPanel(){
    An unchecked recurring projection doesn't count until it posts, so money
    that hasn't arrived can't be budgeted. */
 const ENV_SKIP=new Set(['Income','Transfer','Uncategorized']);
+/* Income is split by source ("Income: Paycheck" etc). Any "Income: X" category,
+   including ones added from the budget panel, is an income source, never an
+   envelope. Plain "Income" rows in the budgeted account count as Other. */
+const isIncCat=c=>c==='Income'||/^Income: /.test(c||'');
+const incSources=()=>CATS.filter(c=>/^Income: /.test(c));
+const incSrcOf=t=>t.cat==='Income'?'Income: Other':t.cat;
+const incName=c=>c.slice(8);
 const ym=s=>s.slice(0,7);
 const ymAdd=(m,n)=>{const[y,mo]=m.split('-').map(Number);const d=new Date(y,mo-1+n,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`;};
 const ymLabel=m=>{const[y,mo]=m.split('-');return `${['January','February','March','April','May','June','July','August','September','October','November','December'][+mo-1]} ${y}`;};
@@ -866,14 +1028,14 @@ function ensureBudget(){
 function mergeBudgetCats(){
   ((S.budget&&S.budget.cats)||[]).forEach(c=>{ if(!CATS.includes(c)) CATS.splice(CATS.indexOf('Uncategorized'),0,c); });
 }
-const envCats=()=>CATS.filter(c=>!ENV_SKIP.has(c));
+const envCats=()=>CATS.filter(c=>!ENV_SKIP.has(c)&&!isIncCat(c));
 const isRealRow=t=>t.date<=TODAY()&&(t.cleared||!t.ruleId);
 /* Which envelope a row in the budgeted account belongs to, or null. */
 function envOf(t,xferSib){
   const B=S.budget;
   if(t.acct!==B.acct) return null;
   if(t.xferId){ const sib=xferSib.get(t.xferId+'|'+t.id); return sib?(B.xferEnv[sib]||null):null; }
-  return ENV_SKIP.has(t.cat)?null:(CATS.includes(t.cat)?t.cat:null);
+  return ENV_SKIP.has(t.cat)||isIncCat(t.cat)?null:(CATS.includes(t.cat)?t.cat:null);
 }
 function budgetCalc(view){
   const B=ensureBudget(), today=TODAY();
@@ -904,17 +1066,26 @@ function budgetCalc(view){
   Object.keys(B.assigned).forEach(m=>{ if(m>curM) cats.forEach(c=>future+=asg(m,c)); });
   const curAvail=cats.reduce((s,c)=>s+((avail[curM]||{})[c]||0),0);
   const rta=Math.round((bal-curAvail-future)*100)/100;
-  /* Planning line for the viewed month: income that's arrived plus income
-     the recurring rules still expect (projections dated after today). */
-  let expIncome=0, uncat=0, uncatN=0;
+  /* Planning line for the viewed month, per income source: auto = income
+     that's arrived plus income the recurring rules still expect (projections
+     dated after today). A typed amount in B.expInc[month][source] replaces
+     auto for that source and month; blank goes back to auto. */
+  let uncat=0, uncatN=0;
+  const incAuto={}, incGot={};
   S.txns.forEach(t=>{
     if(t.acct!==B.acct||ym(t.date)!==view) return;
     const real=isRealRow(t), proj=t.ruleId&&!t.cleared&&t.date>today;
-    if(t.cat==='Income'&&(real||proj)) expIncome+=(+t.inflow||0)-(+t.outflow||0);
+    if(isIncCat(t.cat)&&(real||proj)){
+      const s=incSrcOf(t), n=(+t.inflow||0)-(+t.outflow||0);
+      incAuto[s]=(incAuto[s]||0)+n; if(real) incGot[s]=(incGot[s]||0)+n;
+    }
     if(t.cat==='Uncategorized'&&real&&!t.xferId){ uncat+=(+t.outflow||0)-(+t.inflow||0); uncatN++; }
   });
+  const expOv=(B.expInc||{})[view]||{};
+  const incExp=s=>s in expOv?+expOv[s]:(incAuto[s]||0);
+  const expIncome=incSources().reduce((a,s)=>a+incExp(s),0);
   const assignedView=cats.reduce((s,c)=>s+asg(view,c),0);
-  return {cats,act,avail,asg,rta,curM,expIncome,assignedView,uncat,uncatN,xferSib};
+  return {cats,act,avail,asg,rta,curM,expIncome,incAuto,incGot,incExp,expOv,assignedView,uncat,uncatN,xferSib};
 }
 /* What the recurring rules charge each envelope in month m (projections
    and posted rule rows alike), for "Fill from bills". */
@@ -927,7 +1098,7 @@ function billsFor(m,xferSib){
   });
   return out;
 }
-let budgetView=null, catQ=null;   // session-only: viewed month, register category filter
+let budgetView=null, catQ=null, revealId=null, jumpFrom=null;   // session-only: viewed month, register category filter
 function budgetPanel(){
   const B=ensureBudget();
   if(!budgetView) budgetView=ym(TODAY())<B.start?B.start:ym(TODAY());
@@ -950,6 +1121,12 @@ function budgetPanel(){
   </div>
   <div class="bplan" id="bPlan">Expected income ${money(R.expIncome)} &middot; assigned ${money(R.assignedView)}
     &middot; <b class="${left<0?'neg':''}">${money(left)}</b> not planned yet this month</div>
+  <table class="btab binc"><thead><tr><th>Income source</th><th class="num" title="Type what you expect this month. Leave blank to use the recurring rules.">Expected</th><th class="num">Received</th><th class="num">From rules</th></tr></thead>
+  <tbody>${incSources().map(s=>`<tr><td class="bname">${esc(incName(s))}</td>
+      <td class="num"><input class="num bexp" data-bi="${esc(s)}" value="${s in R.expOv?(+R.expOv[s]).toFixed(2):''}" placeholder="${(R.incAuto[s]||0).toFixed(2)}" autocomplete="off" title="Blank = use the recurring rules (${money(R.incAuto[s]||0)})"></td>
+      <td class="num">${R.incGot[s]?money(R.incGot[s]):''}</td>
+      <td class="num bauto">${R.incAuto[s]?money(R.incAuto[s]):''}</td></tr>`).join('')}
+  </tbody></table>
   <table class="btab"><thead><tr><th>Envelope</th><th class="num">Assigned</th><th class="num">Spent</th><th class="num">Available</th></tr></thead>
   <tbody>${groups.map(G=>`<tr class="bgrp"><td colspan="4">${esc(G.g)}</td></tr>`+G.rows.map(([c,n])=>{
     const a=(R.act[v]||{})[c]||0;
@@ -1006,6 +1183,19 @@ function wireBudgetPanel(){
     inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault();
       const all=[...ROOT.querySelectorAll('.basg')], nx=all[all.indexOf(inp)+1]; inp.blur(); if(nx) nx.focus(); } };
   });
+  ROOT.querySelectorAll('.bexp').forEach(inp=>{
+    inp.onfocus=()=>inp.select();
+    inp.onchange=()=>{
+      beforeChange(); const s=inp.dataset.bi, raw=inp.value.trim();
+      B.expInc=B.expInc||{}; const mo=B.expInc[v]=B.expInc[v]||{};
+      if(raw==='') delete mo[s]; else mo[s]=parseAmt(raw);
+      if(!Object.keys(mo).length) delete B.expInc[v];
+      inp.value=raw===''?'':mo[s].toFixed(2);
+      save(); refreshBudgetNumbers();
+    };
+    inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault();
+      const all=[...ROOT.querySelectorAll('.bexp,.basg')], nx=all[all.indexOf(inp)+1]; inp.blur(); if(nx) nx.focus(); } };
+  });
   const fillZeros=src=>{
     beforeChange(); let n=0;
     Object.entries(src).forEach(([c,amt])=>{
@@ -1028,6 +1218,401 @@ function wireBudgetPanel(){
   $('#bNewCat').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); add(); } };
 }
 
+/* ---------- Reports (opened as /#reports in its own tab) ----------
+   Read-only: save() is a no-op in this mode, so a Reports tab left open
+   can never write a stale copy over the ledger. Refresh re-reads the data.
+   Uses the same budgetCalc()/isRealRow() as the Budget panel, so the
+   numbers always agree with it. */
+const fmtK=n=>{const a=Math.abs(n),s=n<0?'-':'';return a>=1000?`${s}$${(a/1000).toFixed(a>=10000?0:1).replace(/\.0$/,'')}K`:`${s}$${Math.round(a)}`;};
+const niceMax=v=>{ if(v<=0) return 100; const p=Math.pow(10,Math.floor(Math.log10(v))); return [1,2,2.5,5,10].map(m=>m*p).find(m=>m>=v); };
+/* Bar with a 4px rounded data end and a square baseline end. */
+const hbarPath=(x,y,w,h)=>{ if(w<=0) return ''; const r=Math.min(4,w/2,h/2);
+  return `M${x},${y}h${w-r}a${r},${r} 0 0 1 ${r},${r}v${h-2*r}a${r},${r} 0 0 1 -${r},${r}h-${w-r}z`; };
+const vbarPath=(x,y,w,h)=>{ if(h<=0) return ''; const r=Math.min(4,h/2,w/2);
+  return `M${x},${y+h}v-${h-r}a${r},${r} 0 0 1 ${r},-${r}h${w-2*r}a${r},${r} 0 0 1 ${r},${r}v${h-r}z`; };
+let repMonth=null, repTips={};
+function repBudget(W){
+  const B=ensureBudget(), m=repMonth, R=budgetCalc(m);
+  const rows=R.cats.map(c=>{
+    const act=(R.act[m]||{})[c]||0, av=(R.avail[m]||{})[c]||0;
+    return {c,name:c.includes(': ')?c.split(': ')[1]:c,budget:Math.max(0,av-act),spent:-act,av};
+  }).filter(r=>r.budget>0.004||r.spent>0.004).sort((a,b)=>b.budget-a.budget||b.spent-a.spent);
+  if(!rows.length) return `<div class="rp-empty">${m<B.start?`The budget starts ${ymLabel(B.start)}.`:`Nothing assigned or spent in ${ymLabel(m)} yet.`}
+    Assign money in the ledger's <b>Budget</b> panel and it shows up here.</div>`;
+  const L=170, RW=190, plot=Math.max(160,W-L-RW), rh=28, bh=14, H=rows.length*rh+8;
+  const max=Math.max(...rows.map(r=>Math.max(r.budget,r.spent)));
+  const sx=v=>v/max*plot;
+  repTips.b=rows.map(r=>[r.name,[['Budgeted',money(r.budget)],['Spent',money(r.spent)],['Available',money(r.av)]]]);
+  const over=rows.filter(r=>r.spent>r.budget+0.004).length;
+  return `<div class="rp-key"><span class="sw" style="background:var(--trk)"></span>Budgeted (incl. carried over)
+      <span class="sw" style="background:var(--s1)"></span>Spent
+      <span class="sw" style="background:var(--crit)"></span>Over budget</div>
+    <svg class="rp-svg" width="${W}" height="${H}" data-tipset="b">
+    ${rows.map((r,i)=>{ const y=i*rh+4, by=y+(rh-bh)/2, ov=r.spent-r.budget;
+      return `<text x="${L-10}" y="${y+rh/2+4}" text-anchor="end" class="rp-lab">${esc(r.name)}</text>
+      <path d="${hbarPath(L,by,sx(r.budget),bh)}" fill="var(--trk)"/>
+      <path d="${hbarPath(L,by,sx(Math.min(r.spent,r.budget)),bh)}" fill="var(--s1)"/>
+      ${ov>0.004?`<path d="${hbarPath(L+sx(r.budget)+(r.budget>0?2:0),by,Math.max(2,sx(ov)-(r.budget>0?2:0)),bh)}" fill="var(--crit)"/>`:''}
+      <text x="${L+plot+10}" y="${y+rh/2+4}" class="rp-val">${ov>0.004?`&#9888; over ${money(ov)}`:`${money(Math.max(0,r.av))} left`}
+        <tspan class="rp-dim"> &middot; ${fmtK(r.spent)} of ${fmtK(r.budget)}</tspan></text>
+      <rect x="0" y="${y}" width="${W}" height="${rh}" fill="transparent" data-tip="${i}"/>`;}).join('')}
+    </svg>
+    ${over?`<div class="rp-note">&#9888; ${over} envelope${over===1?'':'s'} over budget in ${ymLabel(m)}.</div>`:''}
+    <details><summary>Show table</summary><table class="rp-table"><tr><th>Envelope</th><th>Budgeted</th><th>Spent</th><th>Available</th></tr>
+    ${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${money(r.budget)}</td><td>${money(r.spent)}</td><td>${money(r.av)}</td></tr>`).join('')}</table></details>`;
+}
+function repInOut(W){
+  const B=ensureBudget(), today=TODAY(), cur=ym(today);
+  const by={};
+  S.txns.forEach(t=>{
+    if(t.acct!==B.acct||!isRealRow(t)) return;
+    const m=ym(t.date), o=by[m]=by[m]||{inn:0,out:0,adj:0};
+    if((t.payee||'').trim().toLowerCase()==='reconciliation') o.adj+=(+t.inflow||0)-(+t.outflow||0);
+    else { o.inn+=+t.inflow||0; o.out+=+t.outflow||0; }
+  });
+  const months=Object.keys(by).sort();
+  if(!months.length) return `<div class="rp-empty">No transactions yet.</div>`;
+  const first=S.txns.filter(t=>t.acct===B.acct).map(t=>t.date).sort()[0];
+  const lab=m=>{ const n=ymLabel(m).split(' ')[0].slice(0,3);
+    return m===cur?`${n} (so far)`:(m===ym(first)&&first.slice(8)!=='01'?`${n} (from ${n} ${+first.slice(8)})`:n); };
+  const data=months.map(m=>{ const o=by[m], inT=o.inn+Math.max(0,o.adj), outT=o.out+Math.max(0,-o.adj);
+    return {m,...o,inT,outT,net:o.inn-o.out+o.adj}; });
+  const max=niceMax(Math.max(...data.map(d=>Math.max(d.inT,d.outT)))), H=280, top=26, bot=40, left=48;
+  const ph=H-top-bot, pw=W-left-10, gw=pw/data.length, cw=Math.min(24,gw/3);
+  const sy=v=>v/max*ph;
+  const ticks=[0,.25,.5,.75,1].map(f=>f*max);
+  repTips.io=data.map(d=>[ymLabel(d.m),[['Money in',money(d.inn)],['Money out',money(d.out)],
+    ['Bank adjustments',money(d.adj)],['Net',(d.net>=0?'+':'')+money(d.net)]]]);
+  const stack=(x,base,v,col)=>v>0.004?`<path d="${vbarPath(x,top+ph-base-sy(v),cw,sy(v))}" fill="${col}"/>`:'';
+  return `<div class="rp-key"><span class="sw" style="background:var(--s1)"></span>Money in
+      <span class="sw" style="background:var(--s2)"></span>Money out (entered)
+      <span class="sw" style="background:var(--s3)"></span>Bank adjustments (spending nobody entered)</div>
+    <svg class="rp-svg" width="${W}" height="${H}" data-tipset="io">
+    ${ticks.map(v=>`<line x1="${left}" x2="${W-10}" y1="${top+ph-sy(v)}" y2="${top+ph-sy(v)}" class="${v?'rp-grid':'rp-base'}"/>
+      <text x="${left-8}" y="${top+ph-sy(v)+4}" text-anchor="end" class="rp-tick">${fmtK(v)}</text>`).join('')}
+    ${data.map((d,i)=>{ const cx=left+gw*i+gw/2, xi=cx-cw-2, xo=cx+2;
+      const inAdj=Math.max(0,d.adj), outAdj=Math.max(0,-d.adj);
+      return `${stack(xi,0,d.inn,'var(--s1)')}${stack(xi,sy(d.inn)+(d.inn>0?2:0),inAdj,'var(--s3)')}
+      ${stack(xo,0,d.out,'var(--s2)')}${stack(xo,sy(d.out)+(d.out>0?2:0),outAdj,'var(--s3)')}
+      <text x="${cx}" y="${top+ph-sy(Math.max(d.inT,d.outT))-8}" text-anchor="middle" class="rp-val ${d.net>=0?'rp-up':'rp-down'}">${d.net>=0?'+':'&minus;'}${money(Math.abs(d.net))}</text>
+      <text x="${cx}" y="${H-bot+18}" text-anchor="middle" class="rp-tick">${esc(lab(d.m))}</text>
+      <rect x="${left+gw*i}" y="${top}" width="${gw}" height="${ph}" fill="transparent" data-tip="${i}"/>`;}).join('')}
+    </svg>
+    <div class="rp-note">Net above each month = in &minus; out &minus; adjustments.</div>
+    <details><summary>Show table</summary><table class="rp-table"><tr><th>Month</th><th>In</th><th>Out</th><th>Adjustments</th><th>Net</th></tr>
+    ${data.map(d=>`<tr><td>${esc(ymLabel(d.m))}</td><td>${money(d.inn)}</td><td>${money(d.out)}</td><td>${money(d.adj)}</td><td>${money(d.net)}</td></tr>`).join('')}</table></details>`;
+}
+function repForecast(W){
+  const B=ensureBudget(), today=TODAY();
+  let bal=+((S.accounts.find(a=>a.id===B.acct)||{}).opening)||0;
+  const fut={};
+  S.txns.forEach(t=>{
+    if(t.acct!==B.acct) return;
+    if(isRealRow(t)) bal+=(+t.inflow||0)-(+t.outflow||0);
+    else if(t.date>today) (fut[t.date]=fut[t.date]||[]).push(t);
+  });
+  const endD=new Date(parse(today)); endD.setFullYear(endD.getFullYear()+1);
+  const end=S.horizon&&S.horizon<iso(endD)?S.horizon:iso(endD);
+  const pts=[]; let d=parse(today);
+  pts.push({date:today,bal,items:[]});
+  for(d.setDate(d.getDate()+1); iso(d)<=end; d.setDate(d.getDate()+1)){
+    const k=iso(d), its=fut[k]||[];
+    its.forEach(t=>bal+=(+t.inflow||0)-(+t.outflow||0));
+    pts.push({date:k,bal,items:its});
+  }
+  const lo=pts.reduce((a,p)=>p.bal<a.bal?p:a,pts[0]), hi=Math.max(...pts.map(p=>p.bal));
+  const H=300, top=30, bot=34, left=56, pw=W-left-70, ph=H-top-bot;
+  /* Clean tick steps (1/2/2.5/5 x 10^n) that always include $0. */
+  const step=niceMax((Math.max(hi,0)-Math.min(0,lo.bal))/4||25);
+  const y0=Math.floor(Math.min(0,lo.bal)/step)*step, y1=Math.ceil(Math.max(hi,0)/step)*step;
+  const sx=i=>left+i/(pts.length-1)*pw, sy=v=>top+ph-(v-y0)/(y1-y0)*ph;
+  let line=`M${sx(0)},${sy(pts[0].bal)}`;
+  pts.forEach((p,i)=>{ if(i) line+=`H${sx(i)}V${sy(p.bal)}`; });
+  const area=`${line}V${sy(Math.max(0,y0))}H${sx(0)}Z`;
+  const ticks=[]; for(let v=y0;v<=y1+0.001;v+=step) ticks.push(v);
+  const mTicks=pts.map((p,i)=>[p,i]).filter(([p])=>p.date.slice(8)==='01');
+  const li=pts.indexOf(lo), last=pts[pts.length-1];
+  repTips.fc=pts;
+  const monthly={}; pts.forEach(p=>{ const m=ym(p.date), o=monthly[m]=monthly[m]||{low:p,end:p}; if(p.bal<o.low.bal) o.low=p; o.end=p; });
+  const fd=s=>{ const x=parse(s); return x.toLocaleDateString('en-US',{month:'short',day:'numeric'}); };
+  return `<svg class="rp-svg" width="${W}" height="${H}" data-tipset="fc" data-left="${left}" data-pw="${pw}" data-top="${top}" data-ph="${ph}">
+    ${ticks.map(v=>`<line x1="${left}" x2="${left+pw}" y1="${sy(v)}" y2="${sy(v)}" class="${Math.abs(v)<0.005?'rp-base':'rp-grid'}"/>
+      <text x="${left-8}" y="${sy(v)+4}" text-anchor="end" class="rp-tick">${fmtK(v)}</text>`).join('')}
+    ${mTicks.map(([p,i])=>`<text x="${sx(i)}" y="${H-bot+18}" text-anchor="middle" class="rp-tick">${esc(ymLabel(p.date).split(' ')[0].slice(0,3))}</text>`).join('')}
+    <path d="${area}" fill="var(--s1)" opacity=".10"/>
+    <path d="${line}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${sx(li)}" cy="${sy(lo.bal)}" r="5" fill="${lo.bal<0?'var(--crit)':'var(--s1)'}" stroke="var(--row)" stroke-width="2"/>
+    <text x="${sx(li)>left+pw*0.7?sx(li)-10:sx(li)+10}" y="${sy(lo.bal)+20<top+ph-6?sy(lo.bal)+20:sy(lo.bal)-12}" text-anchor="${sx(li)>left+pw*0.7?'end':'start'}" class="rp-val rp-halo">${lo.bal<0?'&#9888; ':''}Lowest ${money(lo.bal)} on ${fd(lo.date)}</text>
+    <text x="${left+pw+6}" y="${sy(last.bal)+4}" class="rp-val">${fmtK(last.bal)}</text>
+    <line class="rp-cross" x1="0" x2="0" y1="${top}" y2="${top+ph}" style="display:none"/>
+    <rect x="${left}" y="${top}" width="${pw}" height="${ph}" fill="transparent" data-cross="1"/>
+    </svg>
+    <div class="rp-note">Projected from your recurring rules and future-dated entries, starting from today's real balance (${money(pts[0].bal)}).
+      Paychecks or bills that vary will move it.</div>
+    <details><summary>Show table</summary><table class="rp-table"><tr><th>Month</th><th>Lowest</th><th>On</th><th>Month end</th></tr>
+    ${Object.entries(monthly).map(([m,o])=>`<tr><td>${esc(ymLabel(m))}</td><td>${money(o.low.bal)}</td><td>${fd(o.low.date)}</td><td>${money(o.end.bal)}</td></tr>`).join('')}</table></details>`;
+}
+/* Where the month's received income came from. Fixed slot per source (color
+   follows the source, never its rank); sources past the 5th fold into the
+   last slot's color only if someone adds more than five. */
+const INC_COLORS=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
+let incSel=null;   // session-only: income source picked on the Income page
+function repIncome(D){
+  D=D||200;
+  const B=ensureBudget(), m=repMonth, srcs=incSources(), got={};
+  S.txns.forEach(t=>{
+    if(t.acct!==B.acct||!isRealRow(t)||ym(t.date)!==m||!isIncCat(t.cat)) return;
+    const s=incSrcOf(t); got[s]=(got[s]||0)+(+t.inflow||0)-(+t.outflow||0);
+  });
+  const rows=srcs.map((s,i)=>({s,name:incName(s),v:got[s]||0,col:INC_COLORS[Math.min(i,INC_COLORS.length-1)]}));
+  const total=rows.reduce((a,r)=>a+Math.max(0,r.v),0);
+  if(total<0.005) return `<div class="rp-empty">No income received in ${ymLabel(m)} yet.</div>`;
+  const cx=D/2, cy=D/2, R=D/2-14, r0=Math.round(R*0.58), live=rows.filter(r=>r.v>0.004);
+  const pt=(rad,a)=>`${(cx+rad*Math.cos(a)).toFixed(2)},${(cy+rad*Math.sin(a)).toFixed(2)}`;
+  let a=-Math.PI/2;
+  repTips.inc=live.map(r=>[r.name,[['received',money(r.v)],['of the month',`${Math.round(r.v/total*100)}%`]]]);
+  const segs=live.map((r,i)=>{
+    const sw=r.v/total*Math.PI*2, a1=a+sw, lg=sw>Math.PI?1:0;
+    const d=live.length===1
+      ?`M${cx},${cy-R}A${R},${R} 0 1 1 ${cx-0.01},${cy-R}ZM${cx},${cy-r0}A${r0},${r0} 0 1 0 ${cx+0.01},${cy-r0}Z`
+      :`M${pt(R,a)}A${R},${R} 0 ${lg} 1 ${pt(R,a1)}L${pt(r0,a1)}A${r0},${r0} 0 ${lg} 0 ${pt(r0,a)}Z`;
+    a=a1;
+    return `<path d="${d}" fill="${r.col}" fill-rule="evenodd" stroke="var(--row)" stroke-width="2" data-tip="${i}" data-isrc="${esc(r.s)}"${incSel&&incSel!==r.s?' opacity=".35"':''}/>`;
+  }).join('');
+  return `<div class="rp-pie">
+    <svg class="rp-svg" width="${D}" height="${D}" data-tipset="inc">${segs}
+      <text x="${cx}" y="${cy+(D>300?8:2)}" text-anchor="middle" class="rp-val rp-ctr">${D>300?money(total):fmtK(total)}</text>
+      <text x="${cx}" y="${cy+(D>300?40:20)}" text-anchor="middle" class="rp-tick rp-ctr2">received</text></svg>
+    <table class="rp-table">${rows.map(r=>`<tr data-isrc="${esc(r.s)}" tabindex="0" class="${incSel===r.s?'sel':''}" title="Show these transactions"><td><span class="sw" style="background:${r.col}"></span>${esc(r.name)}</td>
+      <td>${r.v?money(r.v):'&ndash;'}</td><td>${r.v>0.004?Math.round(r.v/total*100)+'%':''}</td></tr>`).join('')}
+      <tr><td><b>Total</b></td><td><b>${money(total)}</b></td><td></td></tr></table>
+  </div>
+  <div class="rp-note">Money that actually landed in ${esc(acctNm(B.acct))} this month, by income category.${ym(TODAY())===m?' Month so far.':''}
+    Click a source to see its transactions, then a transaction to open it in the ledger.</div>${incSel?incList(incSel):''}`;
+}
+/* The transactions behind one source for repMonth - the same rows the donut
+   counts (real rows in the budgeted account), newest first. */
+function incList(src){
+  const B=ensureBudget(), m=repMonth;
+  const tx=S.txns.filter(t=>t.acct===B.acct&&isRealRow(t)&&ym(t.date)===m&&isIncCat(t.cat)&&incSrcOf(t)===src)
+    .sort((a,b)=>b.date.localeCompare(a.date)||(b.ord||0)-(a.ord||0));
+  const sum=tx.reduce((a,t)=>a+(+t.inflow||0)-(+t.outflow||0),0);
+  return `<div class="inc-list"><h3>${esc(incName(src))} &middot; ${ymLabel(m)} &middot; ${tx.length} transaction${tx.length===1?'':'s'}
+      <button id="incClear" class="mini" style="margin-left:10px">Clear</button></h3>
+    ${tx.length?`<table class="rp-table"><tr><th>Date</th><th style="text-align:left">Payee</th><th style="text-align:left">Memo</th><th>Amount</th></tr>
+    ${tx.map(t=>`<tr data-tid="${esc(t.id)}" tabindex="0" title="Open this transaction in the ledger"><td>${fmtD(t.date)}</td><td style="text-align:left">${esc(t.payee||'(no payee)')}</td><td class="memo">${esc(t.memo||'')}</td>
+      <td>${money((+t.inflow||0)-(+t.outflow||0))}</td></tr>`).join('')}
+    <tr><td></td><td style="text-align:left"><b>Total</b></td><td></td><td><b>${money(sum)}</b></td></tr></table>`
+    :`<div class="rp-empty">Nothing from ${esc(incName(src))} in ${ymLabel(m)}.</div>`}</div>`;
+}
+function pageNav(cur){
+  return `<span class="nav">${PAGES.map(([h,l])=>`<button class="mini${h===cur?' on':''}" data-page="${h}"${h===cur?' disabled':''}>${l}</button>`).join('')}
+    <button id="rpRefresh" class="mini" title="Re-read the ledger">Refresh</button></span>`;
+}
+/* Nav buttons + clickable transaction rows (Income/Spending lists). */
+function wirePageNav(){
+  ROOT.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>goPage(b.dataset.page));
+  ROOT.querySelectorAll('tr[data-tid]').forEach(tr=>{
+    const go=()=>{ ss.set('from',location.hash); goPage('#txn='+encodeURIComponent(tr.dataset.tid)); };
+    tr.onclick=go;
+    tr.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } };
+  });
+}
+/* /#income: the income donut on its own page, sized to the window. */
+function renderIncomePage(){
+  ROOT.style.setProperty('--fs',S.fs+'px');
+  ROOT.classList.toggle('dark',!!S.dark);
+  const B=ensureBudget();
+  if(!repMonth) repMonth=ym(TODAY());
+  const D=Math.max(320,Math.min(620,window.innerHeight-200,ROOT.clientWidth-560));
+  ROOT.innerHTML=`<div class="reports incpage">
+    <div class="rp-top"><h2>Income by source</h2><span class="dim">${esc(acctNm(B.acct))} &middot; read-only</span><span class="grow"></span>
+      ${pageNav('#income')}</div>
+    <section><div class="rp-h"><span class="rp-month"><button id="rpPrev" class="mini">&#9664;</button> ${ymLabel(repMonth)} <button id="rpNext" class="mini">&#9654;</button></span></div>
+      ${repIncome(D)}</section>
+  </div><div id="rpTip" class="rp-tip" role="status"></div>`;
+  wirePageNav(); ss.set('rep',{repMonth,incSel,spGroup,spCat});
+  $('#rpPrev').onclick=()=>{ repMonth=ymAdd(repMonth,-1); renderIncomePage(); };
+  $('#rpNext').onclick=()=>{ repMonth=ymAdd(repMonth,1); renderIncomePage(); };
+  $('#rpRefresh').onclick=async()=>{ const v=await store.get(); if(v&&v.accounts){ S=Object.assign(fresh(),v); mergeBudgetCats(); } renderIncomePage(); };
+  const pick=src=>{ incSel=incSel===src?null:src; renderIncomePage();
+    const l=$('.inc-list'); if(l) l.scrollIntoView({block:'nearest',behavior:'smooth'}); };
+  ROOT.querySelectorAll('[data-isrc]').forEach(el=>{
+    el.addEventListener('click',()=>pick(el.dataset.isrc));
+    if(el.tagName==='TR') el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(el.dataset.isrc); } };
+  });
+  if($('#incClear')) $('#incClear').onclick=()=>{ incSel=null; renderIncomePage(); };
+  wireRepTips();
+}
+/* /#spending: YNAB-style spending breakdown. Top level is one slice per
+   category group (fixed color per group, in CATS order); clicking a group
+   drills into its categories, clicking a category lists its transactions.
+   Spending = outflow - inflow on real rows in the budgeted account, so
+   refunds net out. Linked transfers count under the envelope their
+   destination account maps to (same as the budget); other transfers and
+   income don't count. Reconciliation rows show as "Bank adjustments". */
+let spGroup=null, spCat=null;   // session-only drill state
+const SP_FOLD='var(--dim)';
+function spKeyOf(t,xferSib){
+  if(isIncCat(t.cat)) return null;
+  if((t.payee||'').trim().toLowerCase()==='reconciliation'&&t.cat==='Uncategorized') return 'Uncategorized: Bank adjustments';
+  if(t.cat==='Uncategorized'&&!t.xferId) return 'Uncategorized: Not categorized yet';
+  return envOf(t,xferSib);
+}
+const spGroupOf=k=>k.includes(': ')?k.slice(0,k.indexOf(': ')):k;
+const spNameOf=k=>k.includes(': ')?k.slice(k.indexOf(': ')+2):'General';
+function spRows(m){
+  const B=ensureBudget(), xferSib=budgetCalc(m).xferSib, by={}, tx={};
+  S.txns.forEach(t=>{
+    if(t.acct!==B.acct||!isRealRow(t)||ym(t.date)!==m) return;
+    const k=spKeyOf(t,xferSib); if(!k) return;
+    by[k]=(by[k]||0)+(+t.outflow||0)-(+t.inflow||0); (tx[k]=tx[k]||[]).push(t);
+  });
+  return {by,tx};
+}
+function donutSVG(rows,total,D,set,center){
+  const cx=D/2, cy=D/2, R=D/2-14, r0=Math.round(R*0.58), live=rows.filter(r=>r.v>0.004);
+  const pt=(rad,a)=>`${(cx+rad*Math.cos(a)).toFixed(2)},${(cy+rad*Math.sin(a)).toFixed(2)}`;
+  let a=-Math.PI/2;
+  repTips[set]=live.map(r=>[r.name,[['spent',money(r.v)],['of the total',`${Math.round(r.v/total*100)}%`]]]);
+  const segs=live.map((r,i)=>{
+    const sw=r.v/total*Math.PI*2, a1=a+sw, lg=sw>Math.PI?1:0;
+    const d=live.length===1
+      ?`M${cx},${cy-R}A${R},${R} 0 1 1 ${cx-0.01},${cy-R}ZM${cx},${cy-r0}A${r0},${r0} 0 1 0 ${cx+0.01},${cy-r0}Z`
+      :`M${pt(R,a)}A${R},${R} 0 ${lg} 1 ${pt(R,a1)}L${pt(r0,a1)}A${r0},${r0} 0 ${lg} 0 ${pt(r0,a)}Z`;
+    a=a1;
+    return `<path d="${d}" fill="${r.col}" fill-rule="evenodd" stroke="var(--row)" stroke-width="2" data-tip="${i}"${r.key?` data-ssel="${esc(r.key)}"`:''}${r.dim?' opacity=".35"':''}/>`;
+  }).join('');
+  return `<svg class="rp-svg" width="${D}" height="${D}" data-tipset="${set}">${segs}
+      <text x="${cx}" y="${cy+8}" text-anchor="middle" class="rp-val rp-ctr">${money(total)}</text>
+      <text x="${cx}" y="${cy+40}" text-anchor="middle" class="rp-tick rp-ctr2">${esc(center)}</text></svg>`;
+}
+function repSpending(D){
+  const m=repMonth, {by,tx}=spRows(m);
+  const groups=[]; CATS.concat(['Uncategorized: Bank adjustments','Uncategorized: Not categorized yet']).forEach(c=>{
+    if(isIncCat(c)||c==='Transfer') return; const g=spGroupOf(c); if(!groups.includes(g)) groups.push(g); });
+  let legend, slices, total, center;
+  if(!spGroup){
+    const gt={}; Object.entries(by).forEach(([k,v])=>{ const g=spGroupOf(k); gt[g]=(gt[g]||0)+v; });
+    legend=groups.filter(g=>Math.abs(gt[g]||0)>0.004).map(g=>({key:g,name:g,v:gt[g],col:`var(--s${groups.indexOf(g)%5+1})`}));
+    slices=legend.slice(); total=legend.reduce((a,r)=>a+Math.max(0,r.v),0); center='spent';
+  } else {
+    const cats=Object.keys(by).filter(k=>spGroupOf(k)===spGroup&&Math.abs(by[k])>0.004).sort((a,b)=>by[b]-by[a]);
+    legend=cats.map((k,i)=>({key:k,name:spNameOf(k),v:by[k],col:i<5&&by[k]>0?`var(--s${i+1})`:SP_FOLD,dim:spCat&&spCat!==k}));
+    const top=legend.filter(r=>r.col!==SP_FOLD), rest=legend.filter(r=>r.col===SP_FOLD&&r.v>0);
+    slices=rest.length?[...top,{name:`${rest.length} more`,v:rest.reduce((a,r)=>a+r.v,0),col:SP_FOLD}]:top;
+    total=legend.reduce((a,r)=>a+Math.max(0,r.v),0); center=spGroup;
+  }
+  const crumb=`<div class="sp-crumb">${spGroup?`<a id="spUp">All categories</a> &rsaquo; ${esc(spGroup)}`:'All categories'}</div>`;
+  if(total<0.005) return crumb+`<div class="rp-empty">No spending ${spGroup?'in '+esc(spGroup)+' ':''}in ${ymLabel(m)} yet.</div>`;
+  const list=spGroup&&spCat?spList(spCat,tx[spCat]||[]):'';
+  return `${crumb}<div class="rp-pie">${donutSVG(slices,total,D,'sp',center)}
+    <table class="rp-table">${legend.map(r=>`<tr data-ssel="${esc(r.key)}" tabindex="0" class="${spCat===r.key?'sel':''}" title="${spGroup?'Show these transactions':'Break this group down'}">
+      <td><span class="sw" style="background:${r.col}"></span>${esc(r.name)}</td><td>${money(r.v)}</td>
+      <td>${r.v>0.004?Math.round(r.v/total*100)+'%':''}</td></tr>`).join('')}
+      <tr><td><b>Total</b></td><td><b>${money(total)}</b></td><td></td></tr></table></div>
+    <div class="rp-note">Spent from ${esc(acctNm(ensureBudget().acct))} in ${ymLabel(m)}${ym(TODAY())===m?' so far':''}, refunds netted out.
+      ${spGroup?'Click a category to see its transactions, then a transaction to open it in the ledger.':'Click a group to break it down.'}
+      Bank adjustments are the reconciliation rows (spending nobody entered).</div>${list}`;
+}
+function spList(k,tx){
+  tx=tx.slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.ord||0)-(a.ord||0));
+  const sum=tx.reduce((a,t)=>a+(+t.outflow||0)-(+t.inflow||0),0);
+  return `<div class="inc-list"><h3>${esc(spNameOf(k))} &middot; ${ymLabel(repMonth)} &middot; ${tx.length} transaction${tx.length===1?'':'s'}
+      <button id="spClear" class="mini" style="margin-left:10px">Clear</button></h3>
+    <table class="rp-table"><tr><th>Date</th><th style="text-align:left">Payee</th><th style="text-align:left">Memo</th><th>Amount</th></tr>
+    ${tx.map(t=>`<tr data-tid="${esc(t.id)}" tabindex="0" title="Open this transaction in the ledger"><td>${fmtD(t.date)}</td><td style="text-align:left">${esc(t.payee||'(no payee)')}</td><td class="memo">${esc(t.memo||'')}</td>
+      <td>${money((+t.outflow||0)-(+t.inflow||0))}</td></tr>`).join('')}
+    <tr><td></td><td style="text-align:left"><b>Total</b></td><td></td><td><b>${money(sum)}</b></td></tr></table></div>`;
+}
+function renderSpendingPage(){
+  ROOT.style.setProperty('--fs',S.fs+'px');
+  ROOT.classList.toggle('dark',!!S.dark);
+  const B=ensureBudget();
+  if(!repMonth) repMonth=ym(TODAY());
+  const D=Math.max(320,Math.min(620,window.innerHeight-220,ROOT.clientWidth-600));
+  ROOT.innerHTML=`<div class="reports incpage">
+    <div class="rp-top"><h2>Spending by category</h2><span class="dim">${esc(acctNm(B.acct))} &middot; read-only</span><span class="grow"></span>
+      ${pageNav('#spending')}</div>
+    <section><div class="rp-h"><span class="rp-month"><button id="rpPrev" class="mini">&#9664;</button> ${ymLabel(repMonth)} <button id="rpNext" class="mini">&#9654;</button></span></div>
+      ${repSpending(D)}</section>
+  </div><div id="rpTip" class="rp-tip" role="status"></div>`;
+  wirePageNav(); ss.set('rep',{repMonth,incSel,spGroup,spCat});
+  $('#rpPrev').onclick=()=>{ repMonth=ymAdd(repMonth,-1); renderSpendingPage(); };
+  $('#rpNext').onclick=()=>{ repMonth=ymAdd(repMonth,1); renderSpendingPage(); };
+  $('#rpRefresh').onclick=async()=>{ const v=await store.get(); if(v&&v.accounts){ S=Object.assign(fresh(),v); mergeBudgetCats(); } renderSpendingPage(); };
+  if($('#spUp')) $('#spUp').onclick=()=>{ spGroup=null; spCat=null; renderSpendingPage(); };
+  if($('#spClear')) $('#spClear').onclick=()=>{ spCat=null; renderSpendingPage(); };
+  const pick=k=>{
+    if(!spGroup){ spGroup=k; spCat=null; renderSpendingPage(); return; }
+    spCat=spCat===k?null:k; renderSpendingPage();
+    const l=$('.inc-list'); if(l) l.scrollIntoView({block:'nearest',behavior:'smooth'});
+  };
+  ROOT.querySelectorAll('[data-ssel]').forEach(el=>{
+    el.addEventListener('click',()=>pick(el.dataset.ssel));
+    if(el.tagName==='TR') el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(el.dataset.ssel); } };
+  });
+  wireRepTips();
+}
+function renderReports(){
+  ROOT.style.setProperty('--fs',S.fs+'px');
+  ROOT.classList.toggle('dark',!!S.dark);
+  const B=ensureBudget();
+  if(!repMonth) repMonth=ym(TODAY())<B.start?B.start:ym(TODAY());
+  const W=Math.max(520,Math.min(1100,ROOT.clientWidth-48));
+  const sc=$('.reports')?$('.reports').scrollTop:0;
+  ROOT.innerHTML=`<div class="reports">
+    <div class="rp-top"><h2>Reports</h2><span class="dim">${esc(acctNm(B.acct))} &middot; read-only</span><span class="grow"></span>
+      ${pageNav('#reports')}</div>
+    <section><div class="rp-h"><h3>Budget vs. actual</h3>
+      <span class="rp-month"><button id="rpPrev" class="mini">&#9664;</button> ${ymLabel(repMonth)} <button id="rpNext" class="mini">&#9654;</button></span></div>
+      ${repBudget(W)}</section>
+    <section><div class="rp-h"><h3>Money in vs. money out, by month</h3></div>${repInOut(W)}</section>
+    <section><div class="rp-h"><h3>Balance forecast, next 12 months</h3></div>${repForecast(W)}</section>
+  </div><div id="rpTip" class="rp-tip" role="status"></div>`;
+  $('.reports').scrollTop=sc;
+  wirePageNav(); ss.set('rep',{repMonth,incSel,spGroup,spCat});
+  $('#rpPrev').onclick=()=>{ repMonth=ymAdd(repMonth,-1); renderReports(); };
+  $('#rpNext').onclick=()=>{ repMonth=ymAdd(repMonth,1); renderReports(); };
+  $('#rpRefresh').onclick=async()=>{ const v=await store.get(); if(v&&v.accounts){ S=Object.assign(fresh(),v); mergeBudgetCats(); } renderReports(); };
+  wireRepTips();
+}
+function wireRepTips(){
+  const tip=$('#rpTip');
+  const show=(e,title,rows)=>{
+    tip.innerHTML=`<div class="rp-tt">${esc(title)}</div>`+rows.map(([k,v])=>`<div><b>${esc(v)}</b> <span class="dim">${esc(k)}</span></div>`).join('');
+    tip.style.display='block';
+    const x=Math.min(e.clientX+14,window.innerWidth-tip.offsetWidth-8), y=Math.min(e.clientY+14,window.innerHeight-tip.offsetHeight-8);
+    tip.style.left=x+'px'; tip.style.top=y+'px';
+  };
+  const hide=()=>{ tip.style.display='none'; };
+  ROOT.querySelectorAll('svg[data-tipset]').forEach(svg=>{
+    const set=svg.dataset.tipset;
+    svg.querySelectorAll('[data-tip]').forEach(r=>{
+      if(set==='inc'||set==='sp'){
+        const o=r.getAttribute('opacity');
+        r.onpointermove=e=>{ const [t,rows]=repTips[set][+r.dataset.tip]; show(e,t,rows); r.setAttribute('opacity',o?'.55':'.8'); };
+        r.onpointerleave=()=>{ hide(); if(o) r.setAttribute('opacity',o); else r.removeAttribute('opacity'); };
+        return;
+      }
+      r.onpointermove=e=>{ const [t,rows]=repTips[set][+r.dataset.tip]; show(e,t,rows); r.setAttribute('fill','var(--hoverwash)'); };
+      r.onpointerleave=()=>{ hide(); r.setAttribute('fill','transparent'); };
+    });
+    const cr=svg.querySelector('[data-cross]');
+    if(cr){
+      const line=svg.querySelector('.rp-cross'), left=+svg.dataset.left, pw=+svg.dataset.pw, pts=repTips.fc;
+      cr.onpointermove=e=>{
+        const bx=svg.getBoundingClientRect().left, i=Math.round(Math.max(0,Math.min(1,(e.clientX-bx-left)/pw))*(pts.length-1));
+        const p=pts[i], x=left+i/(pts.length-1)*pw;
+        line.setAttribute('x1',x); line.setAttribute('x2',x); line.style.display='';
+        const rows=[['balance',money(p.bal)]].concat(p.items.slice(0,5).map(t=>[t.payee||'(no payee)',((+t.inflow||0)>0?'+':'-')+money(Math.abs((+t.inflow||0)-(+t.outflow||0)))]));
+        if(p.items.length>5) rows.push(['more entries',`+${p.items.length-5}`]);
+        show(e,parse(p.date).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}),rows);
+      };
+      cr.onpointerleave=()=>{ hide(); line.style.display='none'; };
+    }
+  });
+}
 function panel(){
   const fr=r=>`<span class="freq">
       <select data-rf="freq">
@@ -1109,7 +1694,7 @@ function edit(td,id,f){
       if(t[f]===v)o.selected=true;el.appendChild(o);});
   }else{el=document.createElement('input');el.type='text';el.value=t[f]||'';}
   /* Payee and Category get a custom-drawn suggestion list instead of a
-     native datalist/select (native popup clicks are unreliable on some KDE/Wayland setups, and a
+     native datalist/select (Wayland popup clicks are unreliable here, and a
      datalist's highlighted entry isn't taken on Tab). The top match is
      highlighted; Tab/Enter takes it, arrows move, a click picks one. */
   let ac=null, acItems=[], acIdx=-1;
@@ -1178,6 +1763,7 @@ function edit(td,id,f){
       if(v)t[f==='outflow'?'inflow':'outflow']=0;
     }
     if(String(t[f])!==String(v)) t.edited=true;
+    const oldDate=t.date;
     beforeChange(); t[f]=v; selId=id;
     /* A transfer's two legs must always net to zero. Correcting the amount
        on either one mirrors it onto the other (and marks that one edited
@@ -1187,6 +1773,7 @@ function edit(td,id,f){
       const sib=S.txns.find(x=>x.xferId===t.xferId&&x.id!==t.id);
       if(sib){ const other=f==='outflow'?'inflow':'outflow'; sib[other]=v; sib[f]=0; sib.edited=true; }
     }
+    if(f==='date') moveXferSib(t,oldDate);
     save(); render(); if(f==='date') jump(id);
     if(pendingTab) requestAnimationFrame(()=>tabTo(id,f,pendingTab));
   };
@@ -1244,6 +1831,13 @@ let lastProgWrapScroll=null, lastProgDrawerScroll=null;
    never opens the register quietly filtered down to a few rows. */
 let payeeQ='';
 
+/* Moving a transfer moves both legs - but only while they still sit on the
+   same date. A leg the bank already posted on its own day is left alone. */
+function moveXferSib(t,oldDate){
+  if(!t.xferId||oldDate===t.date) return;
+  const sib=S.txns.find(x=>x.xferId===t.xferId&&x.id!==t.id);
+  if(sib&&sib.date===oldDate&&!sib.sfTxnId){ sib.date=t.date; sib.edited=true; }
+}
 function openCal(id){
   const t=S.txns.find(x=>x.id===id); if(!t) return;
   calFor=id; calView=t.date.slice(0,7); selId=id; render();
@@ -1297,7 +1891,7 @@ function drawCal(){
   });
   el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
     const t2=S.txns.find(x=>x.id===calFor);
-    if(t2 && t2.date!==b.dataset.d){ beforeChange(); t2.date=b.dataset.d; t2.edited=true; }
+    if(t2 && t2.date!==b.dataset.d){ beforeChange(); const od=t2.date; t2.date=b.dataset.d; t2.edited=true; moveXferSib(t2,od); }
     const id=calFor; calFor=null; calView=null; save(); render(); jump(id);
   });
   el.querySelector('[data-cx]').onclick=closeCal;
@@ -1325,6 +1919,12 @@ function positionPanel(el,btn){
   el.style.top=top+'px'; el.style.left=left+'px';
 }
 
+function syncSince(acct){
+  let d=acct.reconciledThrough?parse(acct.reconciledThrough):null;
+  if(d) d.setDate(d.getDate()-10);
+  if(acct.syncFloor&&(!d||iso(d)<acct.syncFloor)) d=parse(acct.syncFloor);
+  return d?Math.floor(d.getTime()/1000):0;
+}
 async function drawReco(){
   const btn=$('#reco'); if(!btn){ recoOpen=false; return; }
   const startAcct=S.filter==='all'?S.accounts[0].id:S.filter;
@@ -1339,8 +1939,14 @@ async function drawReco(){
 
   let data;
   try{
-    const since=acct.reconciledThrough?Math.floor(parse(acct.reconciledThrough).getTime()/1000):0;
-    const resp=await fetch(`/api/bank-sync?since=${since}`);
+    /* Look back 10 days past the reconciled-through date: the bank posts
+       charges days late, and asking only for "after reconciledThrough"
+       silently skipped every late-posting charge once Reconcile manually
+       had moved that date forward. Overlap is safe (sfTxnId dedup). Never
+       earlier than acct.syncFloor - before that date the ledger was kept
+       by hand/adjustments, and pulling those charges in would double them. */
+    const since=syncSince(acct);
+    const resp=await fetch(`/api/bank-sync?since=${since}&pending=1`);
     data=await resp.json();
     if(!resp.ok) throw new Error(data.error||'sync failed');
   }catch(err){
@@ -1356,7 +1962,7 @@ async function drawReco(){
 
   if(!acct.sfAcctId){
     /* Radio list, not a native <select> - clicking an option in the OS
-       popup silently does nothing in some browsers on KDE/Wayland, which left this
+       popup silently does nothing in Brave on KDE/Wayland, which left this
        stuck on the first bank account. Pre-picks the bank account whose
        name shares the most words with the ledger account's. */
     const words=n=>new Set(n.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2).map(w=>w.replace(/s$/,'')));
@@ -1414,40 +2020,94 @@ function runSync(acct,data,el,btn){
   const used=new Set();
   let matched=0, added=0;
 
+  let autoCat=0, uncatAdded=0;
+  /* Pending charges (bt.pending) are handled after the posted ones below.
+     A pending charge usually gets a new id when it posts, and the amount
+     can move (tips, gas-pump holds), so pending rows are throwaway: each
+     sync re-creates the set, and a posted charge takes over its pending
+     row - exact amount first, else same direction within 10 days and
+     $2 / 25%. */
+  const pendRows=S.txns.filter(t=>t.acct===acct.id&&t.sfPending);
+  const takeOver=(row,bt,inflow,outflow)=>{
+    row.inflow=inflow; row.outflow=outflow; row.memo=bt.memo||row.memo;
+    delete row.sfPending; delete row.sfPendId;
+  };
   bankAcct.transactions.forEach(bt=>{
+    if(bt.pending) return;
     if(alreadySynced.has(bt.id)) return;
     const amt=parseFloat(bt.amount)||0;
     const inflow=amt>0?amt:0, outflow=amt<0?-amt:0;
     const btDate=dateOf(bt.posted);
+    if(acct.syncFloor&&btDate<acct.syncFloor) return;
 
     let best=null, bestGap=Infinity;
     const look=row=>{
       if(used.has(row.id)) return;
       const sameAmt=Math.abs((+row.inflow||0)-inflow)<0.005&&Math.abs((+row.outflow||0)-outflow)<0.005;
       if(!sameAmt) return;
+      /* 10 days either way: online orders (walmart.com) charge when they
+         ship, and a payment you ticked when the bank showed it pending can
+         sit pending for a week before it posts. */
       const gap=Math.abs((parse(row.date)-parse(btDate))/864e5);
-      if(gap<=3&&gap<bestGap){ best=row; bestGap=gap; }
+      if(gap<=10&&gap<bestGap){ best=row; bestGap=gap; }
     };
     open.forEach(look);
     if(!best) handCleared.forEach(look);
+    if(!best) pendRows.forEach(row=>{
+      if(used.has(row.id)||((+row.inflow||0)>0)!==(inflow>0)) return;
+      const ra=(+row.inflow||0)+(+row.outflow||0), ba=inflow+outflow;
+      const gap=Math.abs((parse(row.date)-parse(btDate))/864e5);
+      if(gap<=10&&Math.abs(ra-ba)<=Math.max(2,ba*0.25)&&gap<bestGap){ best=row; bestGap=gap; }
+    });
 
     if(best){
+      if(best.sfPending) takeOver(best,bt,inflow,outflow);
       best.cleared=true; best.sfTxnId=bt.id; best.edited=true;
       used.add(best.id); matched++;
     }else{
+      const cat=syncCatFor(bt.payee,bt.memo,inflow>0?'in':'out');
+      if(cat) autoCat++; else uncatAdded++;
       S.txns.push({id:nid(),ord:seq++,date:btDate,acct:acct.id,
         payee:bt.payee||'Unknown',memo:bt.memo||'Synced from bank',
-        cat:histCatFor(bt.payee||'',null,inflow>0?'in':'out')||'Uncategorized',
+        cat:cat||'Uncategorized',
         outflow,inflow,cleared:true,edited:true,sfTxnId:bt.id});
       added++;
     }
   });
 
+  /* Pending pass. A hand-entered unchecked row with the same amount just
+     gets linked (sfPendId) so no duplicate appears; otherwise one unchecked
+     sfPending row per pending charge. Pending rows whose charge is gone
+     (posted and taken over above, or dropped by the bank) are removed. */
+  const nowPend=new Set();
+  let pending=0;
+  bankAcct.transactions.filter(bt=>bt.pending).forEach(bt=>{
+    nowPend.add(bt.id); pending++;
+    const amt=parseFloat(bt.amount)||0, inflow=amt>0?amt:0, outflow=amt<0?-amt:0;
+    const ts=bt.transactedAt||bt.posted;
+    const d=ts?dateOf(ts):today;
+    const mine=S.txns.find(t=>t.acct===acct.id&&t.sfPendId===bt.id);
+    if(mine){ if(mine.sfPending){ mine.inflow=inflow; mine.outflow=outflow; } return; }
+    const hand=S.txns.find(t=>t.acct===acct.id&&!t.cleared&&!t.sfTxnId&&!t.sfPendId&&!t.sfPending&&t.date<=today
+      &&Math.abs((+t.inflow||0)-inflow)<0.005&&Math.abs((+t.outflow||0)-outflow)<0.005
+      &&Math.abs((parse(t.date)-parse(d))/864e5)<=10);
+    if(hand){ hand.sfPendId=bt.id; return; }
+    const cat=syncCatFor(bt.payee,bt.memo,inflow>0?'in':'out');
+    S.txns.push({id:nid(),ord:seq++,date:d>today?today:d,acct:acct.id,
+      payee:bt.payee||'Unknown',memo:bt.memo||'',cat:cat||'Uncategorized',
+      outflow,inflow,cleared:false,edited:true,sfPending:true,sfPendId:bt.id});
+  });
+  const gone=new Set(S.txns.filter(t=>t.acct===acct.id&&t.sfPending&&!nowPend.has(t.sfPendId)).map(t=>t.id));
+  if(gone.size) S.txns=S.txns.filter(t=>!gone.has(t.id));
+  S.txns.forEach(t=>{ if(t.acct===acct.id&&t.sfPendId&&!t.sfPending&&!nowPend.has(t.sfPendId)) delete t.sfPendId; });
+
   const bankBal=parseFloat(bankAcct.balance)||0;
+  acct.bankBal=bankBal; acct.bankAt=today;
   const clearedBal=(+acct.opening||0)+S.txns.filter(t=>t.acct===acct.id&&t.cleared)
     .reduce((s,t)=>s+(+t.inflow||0)-(+t.outflow||0),0);
-  const diff=Math.round((bankBal-clearedBal)*100)/100;
-  const stillOpen=S.txns.filter(t=>t.acct===acct.id&&!t.cleared&&t.date<=today).length;
+  let diff=Math.round((bankBal-clearedBal)*100)/100;
+  if(Math.abs(diff)<0.005) delete acct.gapSince; else if(!acct.gapSince) acct.gapSince=today;
+  const stillOpen=S.txns.filter(t=>t.acct===acct.id&&!t.cleared&&!t.sfPending&&!t.sfPendId&&t.date<=today).length;
   if(stillOpen===0){
     acct.reconciledThrough=bankAcct.balanceDate?dateOf(bankAcct.balanceDate):today;
   }
@@ -1459,31 +2119,141 @@ function runSync(acct,data,el,btn){
   save();
   recoOpen=false; render(); recoOpen=true;
 
+  const paint=()=>{
+  const dups=reconDups(acct.id);
   const el2=document.createElement('div');
   el2.className='reco';
   el2.innerHTML=`<div class="rhead2">Synced</div>
     <div class="rc-diff${Math.abs(diff)<0.005?' ok':''}">
-      ${matched} matched, ${added} new from the bank.<br>
-      ${Math.abs(diff)<0.005
-        ?'Matches the bank exactly.'
-        :`Still off by ${money(Math.abs(diff))} (${diff>0?'bank shows more':'ledger shows more'}) &mdash; check for a pending charge, a fee, or a duplicate.`}
+      ${matched} matched, ${added} new from the bank${pending?`, ${pending} pending`:''}${added?` (${autoCat} categorized automatically${uncatAdded?`, <b>${uncatAdded} need a category</b>`:''})`:''}.<br>
+      ${Math.abs(diff)<0.005?'Matches the bank exactly.':''}
       ${stillOpen?`<br>${stillOpen} row${stillOpen===1?'':'s'} still unconfirmed, not tucked away &mdash; check the register.`:''}
     </div>
+    ${gapHTML(acct,diff)}
+    ${dupSectionHTML(dups)}
     <div class="rc-btns">
-      ${Math.abs(diff)>=0.005?`<button id="rc-adj" class="mini" title="One lump balance-adjustment line for the remainder, the old way">Add adjustment</button>`:''}
+      ${uncatAdded?`<button id="rc-uncat" class="mini" title="Show the new rows that still need a category">Show uncategorized</button>`:''}
       <button id="rc-cancel" class="go">Done</button>
     </div>`;
   ROOT.appendChild(el2);
-  positionPanel(el2,btn);
+  positionPanel(el2,$('#reco')||btn);
   el2.addEventListener('click',e=>e.stopPropagation());
+  wireDups(el2,dups,()=>{
+    el2.remove();
+    const cb=(+acct.opening||0)+S.txns.filter(t=>t.acct===acct.id&&t.cleared).reduce((s,t)=>s+(+t.inflow||0)-(+t.outflow||0),0);
+    diff=Math.round((bankBal-cb)*100)/100;
+    recoOpen=false; render(); recoOpen=true; paint();
+  });
   el2.querySelector('#rc-cancel').onclick=closeReco;
-  if(el2.querySelector('#rc-adj')) el2.querySelector('#rc-adj').onclick=()=>{
-    beforeChange();
-    S.txns.push({id:nid(),ord:seq++,date:today,acct:acct.id,payee:'Reconciliation',
-      cat:'Uncategorized',memo:'Balance adjustment',
-      outflow:diff<0?Math.abs(diff):0,inflow:diff>0?diff:0,cleared:true,edited:true});
-    acct.reconciledThrough=today;
-    save(); render(); closeReco();
+  if(el2.querySelector('#rc-uncat')) el2.querySelector('#rc-uncat').onclick=()=>{
+    closeReco(); catQ={cat:'Uncategorized',month:ym(TODAY())}; S.filter=acct.id; save(); render(); };
+  };
+  paint();
+}
+
+/* ---- gap explainer (2026-11-03) ----
+   diff = bank - ledger (checked rows). The bank balance from sync already
+   has pending charges taken out, but the pending charges themselves never
+   come through (some banks don't send them), so:
+   - ledger shows MORE: card swipes still pending at the bank. They arrive
+     when they post and the gap closes by itself. Open longer than
+     GAP_DAYS = something really is missing.
+   - bank shows MORE: something you checked hasn't really come out, or a
+     duplicate. Recent rows you checked that the bank hasn't sent are
+     listed either way, so you can see what's still in flight. */
+const GAP_DAYS=5;
+function gapHTML(acct,diff){
+  if(Math.abs(diff)<0.005) return '';
+  const today=TODAY(), early=iso(new Date(parse(today)-10*864e5));
+  const waiting=S.txns.filter(t=>t.acct===acct.id&&t.cleared&&!t.sfTxnId&&!isAdjRow(t)&&t.date>=early&&t.date<=today&&sAmt(t))
+    .sort((a,b)=>a.date<b.date?-1:1);
+  const age=acct.gapSince?Math.round((parse(today)-parse(acct.gapSince))/864e5):0;
+  const old=age>=GAP_DAYS;
+  const msg=diff<0
+    ?(old
+      ?`<b>Off by ${money(-diff)} since ${fmtD(acct.gapSince)}</b> &mdash; that's longer than a pending charge takes. The bank has taken money the ledger doesn't have: look for a charge or fee you didn't enter.`
+      :`<b>The bank has taken ${money(-diff)} the ledger doesn't know about yet.</b> That's almost always card swipes still pending &mdash; the bank subtracts them but doesn't send them until they post. They'll come through on a later sync and this closes by itself. Nothing to do.`)
+    :`<b>The bank shows ${money(diff)} more than the ledger.</b> Something you checked hasn't really come out yet, or it's in twice. Check the rows below and the duplicates list; uncheck anything that hasn't actually left the account.${old?` (Off since ${fmtD(acct.gapSince)}.)`:''}`;
+  return `<div class="rc-gap${old?' old':''}">${msg}
+    ${waiting.length?`<div class="rc-dh">You checked these, the bank hasn't posted them yet</div>
+      <div class="rc-wl">${waiting.map(t=>`<div>${fmtD(t.date)} &middot; ${esc(t.payee||t.memo||'(no payee)')} <span class="num">${money(Math.abs(sAmt(t)))}</span>${sAmt(t)>0?' in':''}</div>`).join('')}</div>`:''}
+  </div>`;
+}
+
+/* ---- duplicate finder, shown in both reconcile panels (2026-11-01) ----
+   A row you typed in + a bank row with the same amount within 5 days =
+   probably the same charge twice (you entered it after the sync had already
+   pulled it, so the sync never got to match them). you tick which to
+   delete; the bank's copy is kept and inherits your category if it had none.
+   Only looks from the budget start or the last 30 days, whichever
+   is later, so older history is left alone. If an adjustment
+   created AFTER both copies existed already covered the doubled amount
+   (ord = creation order), that adjustment shrinks by the same amount so the
+   cleared balance still matches the bank. */
+const isAdjRow=t=>(t.payee||'').trim().toLowerCase()==='reconciliation';
+const sAmt=t=>Math.round(((+t.inflow||0)-(+t.outflow||0))*100)/100;
+function dupFloor(){
+  const B=S.budget, start=B&&B.start?B.start+'-01':'0000-00-00';
+  const d30=iso(new Date(parse(TODAY())-30*864e5));
+  return start>d30?start:d30;
+}
+function reconDups(acctId){
+  const floor=dupFloor(), early=iso(new Date(parse(floor)-5*864e5)), today=TODAY();
+  /* your copy must be on/after the floor; the bank's may be up to 5 days before it */
+  const rows=S.txns.filter(t=>t.acct===acctId&&t.date>=early&&t.date<=today&&!t.xferId&&!t.sfPending&&!isAdjRow(t)&&sAmt(t));
+  const bank=rows.filter(t=>t.sfTxnId), used=new Set(), out=[];
+  rows.filter(t=>!t.sfTxnId&&!t.sfPendId&&t.date>=floor).forEach(h=>{
+    let best=null, bd=99;
+    bank.forEach(b=>{
+      if(used.has(b.id)||sAmt(b)!==sAmt(h)) return;
+      const d=Math.abs(parse(b.date)-parse(h.date))/864e5;
+      if(d<=5&&d<bd){ best=b; bd=d; }
+    });
+    if(best){ used.add(best.id); out.push({hand:h,bank:best}); }
+  });
+  return out;
+}
+function deleteDupPairs(pairs){
+  if(!pairs.length) return;
+  beforeChange();
+  const floor=dupFloor();
+  pairs.forEach(p=>{
+    const h=S.txns.find(x=>x.id===p.hand.id); if(!h) return;
+    const b=S.txns.find(x=>x.id===p.bank.id);
+    if(b&&(!b.cat||b.cat==='Uncategorized')&&h.cat&&h.cat!=='Uncategorized'){ b.cat=h.cat; b.edited=true; }
+    if(h.ruleId){
+      const cyc=h.cycle||h.date, list=(S.skips[h.ruleId]=S.skips[h.ruleId]||[]);
+      if(!list.includes(cyc)) list.push(cyc);
+    }
+    const amt=sAmt(h);
+    if(h.cleared){
+      const top=Math.max(h.ord||0,b?(b.ord||0):0);
+      const adj=S.txns.filter(a=>a.acct===h.acct&&isAdjRow(a)&&a.date>=floor&&(a.ord||0)>top)
+        .sort((x,y)=>(x.ord||0)-(y.ord||0))
+        .find(a=>{const v=sAmt(a); return v*amt<0&&Math.abs(v)>=Math.abs(amt)-0.005;});
+      if(adj){
+        const v=Math.round((sAmt(adj)+amt)*100)/100;
+        if(Math.abs(v)<0.005) S.txns=S.txns.filter(x=>x.id!==adj.id);
+        else{ adj.inflow=v>0?v:0; adj.outflow=v<0?-v:0; adj.edited=true; }
+      }
+    }
+    S.txns=S.txns.filter(x=>x.id!==h.id);
+  });
+  save();
+}
+function dupSectionHTML(pairs){
+  if(!pairs.length) return '';
+  return `<div class="rc-dups"><div class="rc-dh">Possible duplicates &mdash; you entered these and the bank sent them too</div>
+    <div class="rc-dl">${pairs.map((p,i)=>`<label class="sf-opt"><input type="checkbox" data-dup="${i}">
+      <span>${esc(p.hand.payee)} ${money(Math.abs(sAmt(p.hand)))} &middot; yours ${fmtD(p.hand.date)}, bank ${fmtD(p.bank.date)}${(p.bank.payee||'')!==(p.hand.payee||'')?` (${esc(p.bank.payee)})`:''}</span></label>`).join('')}</div>
+    <div class="rc-btns"><button class="mini" data-deldup title="Deletes your copy, keeps the bank's">Delete checked</button></div></div>`;
+}
+function wireDups(box,pairs,after){
+  const b=box.querySelector('[data-deldup]'); if(!b) return;
+  b.onclick=()=>{
+    const pick=[...box.querySelectorAll('[data-dup]')].filter(c=>c.checked).map(c=>pairs[+c.dataset.dup]);
+    if(!pick.length) return;
+    deleteDupPairs(pick); after();
   };
 }
 
@@ -1614,11 +2384,14 @@ function drawAcct(){
 
 function drawManualReco(){
   const btn=$('#recoManual'); if(!btn){ manualRecoOpen=false; return; }
-  const all=computed();
-  const acctFor=id=>{
-    const rows=all.filter(r=>r.acct===id);
+  /* What the checked balance WILL be once everything through the date is
+     ticked - that's what has to equal the bank, since ticking is what
+     Reconcile does. */
+  const acctFor=(id,through)=>{
+    through=through||TODAY();
     const ob=+((S.accounts.find(a=>a.id===id)||{}).opening)||0;
-    return ob+rows.filter(r=>r.cleared).reduce((s,r)=>s+(+r.inflow||0)-(+r.outflow||0),0);
+    return ob+S.txns.filter(r=>r.acct===id&&!r.sfPending&&(r.cleared||r.date<=through))
+      .reduce((s,r)=>s+(+r.inflow||0)-(+r.outflow||0),0);
   };
   const startAcct=S.filter==='all'?S.accounts[0].id:S.filter;
 
@@ -1634,44 +2407,49 @@ function drawManualReco(){
       title="Everything on or before this date gets tucked away. Leave as today unless you mean otherwise."></label>
     <label>Bank's cleared balance
       <input class="num" id="mrc-amt" value="${acctFor(startAcct).toFixed(2)}"></label>
+    <div id="mrc-dups"></div>
     <div class="rc-diff" id="mrc-diff"></div>
     <div class="rc-btns">
       <button id="mrc-cancel">Cancel</button>
-      <button id="mrc-go" class="go">Adjust</button>
+      <button id="mrc-go" class="go">Reconcile</button>
     </div>`;
   ROOT.appendChild(el);
   positionPanel(el,btn);
   el.addEventListener('click',e=>e.stopPropagation());
 
   const acctSel=el.querySelector('#mrc-acct'), amtInp=el.querySelector('#mrc-amt'),
-        diffEl=el.querySelector('#mrc-diff');
+        diffEl=el.querySelector('#mrc-diff'), goBtn=el.querySelector('#mrc-go'),
+        dateInp=el.querySelector('#mrc-date');
   const refresh=()=>{
     const entered=parseFloat(amtInp.value)||0;
-    const cur=acctFor(acctSel.value);
+    const cur=acctFor(acctSel.value,dateInp.value);
     const diff=Math.round((entered-cur)*100)/100;
-    if(Math.abs(diff)<0.005){ diffEl.textContent='Already matches, no adjustment needed.'; diffEl.className='rc-diff ok'; }
+    goBtn.disabled=Math.abs(diff)>=0.005;
+    if(Math.abs(diff)<0.005){ diffEl.innerHTML='Matches the bank. Reconcile ticks everything through this date.'; diffEl.className='rc-diff ok'; }
     else{
-      diffEl.textContent=(diff>0?'Adds an inflow of ':'Adds an outflow of ')+money(Math.abs(diff))+' to line up with the bank.';
+      const acct=S.accounts.find(a=>a.id===acctSel.value);
+      diffEl.innerHTML=`Off by ${money(Math.abs(diff))} &mdash; no adjustments, so find it first (a charge you didn't enter, something checked that hasn't come out, or a duplicate).`+gapHTML(acct,diff);
       diffEl.className='rc-diff';
     }
   };
-  acctSel.onchange=()=>{ amtInp.value=acctFor(acctSel.value).toFixed(2); refresh(); };
-  amtInp.oninput=refresh;
-  refresh();
+  const paintDups=()=>{
+    const box=el.querySelector('#mrc-dups'), dups=reconDups(acctSel.value);
+    box.innerHTML=dupSectionHTML(dups);
+    wireDups(box,dups,()=>{ paintDups(); refresh(); });
+  };
+  acctSel.onchange=()=>{ amtInp.value=acctFor(acctSel.value,dateInp.value).toFixed(2); paintDups(); refresh(); };
+  amtInp.oninput=refresh; dateInp.onchange=refresh;
+  paintDups(); refresh();
 
   el.querySelector('#mrc-cancel').onclick=closeManualReco;
   el.querySelector('#mrc-go').onclick=()=>{
     const id=acctSel.value;
     const entered=parseFloat(amtInp.value)||0;
-    const diff=Math.round((entered-acctFor(id))*100)/100;
-    const rdate=el.querySelector('#mrc-date').value||TODAY();
+    const rdate=dateInp.value||TODAY();
+    const diff=Math.round((entered-acctFor(id,rdate))*100)/100;
+    if(Math.abs(diff)>=0.005) return;
     beforeChange();
-    if(Math.abs(diff)>=0.005){
-      S.txns.push({id:nid(),ord:seq++,date:rdate,
-        acct:id,payee:'Reconciliation',cat:'Uncategorized',memo:'Balance adjustment',
-        outflow:diff<0?Math.abs(diff):0,inflow:diff>0?diff:0,cleared:true,edited:true});
-    }
-    S.txns.forEach(t=>{ if(t.acct===id && t.date<=rdate){ t.cleared=true; t.edited=true; } });
+    S.txns.forEach(t=>{ if(t.acct===id && t.date<=rdate && !t.sfPending){ t.cleared=true; t.edited=true; } });
     const acct=S.accounts.find(a=>a.id===id);
     if(acct) acct.reconciledThrough=rdate;
     manualRecoOpen=false; save(); render();
@@ -1703,6 +2481,11 @@ function wireTable(){
   $('#chartBtn').onclick=()=>{S.showChart=!S.showChart; if(S.showChart){S.showRules=false;S.showBudget=false;} drawerAnim=true;save();render();};
   $('#budgetBtn').onclick=()=>{S.showBudget=!S.showBudget; if(S.showBudget){S.showRules=false;S.showChart=false;} drawerAnim=true;save();render();};
   if($('#catQx')) $('#catQx').onclick=()=>{catQ=null;render();};
+  $('#reportsBtn').onclick=()=>goPage('#reports');
+  $('#incomeBtn').onclick=()=>goPage('#income');
+  $('#spendBtn').onclick=()=>goPage('#spending');
+  if($('#jumpBack')) $('#jumpBack').onclick=()=>goPage(jumpFrom);
+  if($('#jumpX')) $('#jumpX').onclick=()=>{ jumpFrom=null; revealId=null; render(); };
   $('#exp').onclick=exp; $('#imp').onclick=imp;
   $('#darkbtn').onclick=()=>{S.dark=!S.dark;save();render();};
   $('#reco').onclick=e=>{e.stopPropagation(); recoOpen?closeReco():openReco();};
@@ -1873,7 +2656,17 @@ function imp(){
     rd.readAsText(f);};
   i.click();
 }
-let t; const save=()=>{clearTimeout(t);t=setTimeout(()=>store.set(S),250);};
+let t, savePending=false; const save=()=>{if(REPORTS) return; clearTimeout(t); savePending=true;
+  t=setTimeout(()=>{savePending=false;store.set(S);},250);};
+/* Leave for another page in this tab, writing any pending edit first. */
+async function goPage(h){
+  if(savePending){ clearTimeout(t); savePending=false; await store.set(S); }
+  if(location.hash===h||(!h&&!location.hash)) location.reload(); else { location.hash=h; location.reload(); }
+}
+window.addEventListener('hashchange',async()=>{
+  if(savePending){ clearTimeout(t); savePending=false; await store.set(S); }
+  location.reload();
+});
 
 document.addEventListener('click',()=>{closeCal();closeReco();closeManualReco();closeXfer();closeAcct();});
 document.addEventListener('keydown',e=>{
@@ -1899,6 +2692,23 @@ ROOT.addEventListener('scroll',e=>{
      never falls behind; a horizon manually pushed further out than that is
      left alone. */
   if(parse(S.horizon)<parse(yearOut)){ S.horizon=yearOut; save(); }
+  if(REPORTS){
+    const st=ss.get('rep');
+    if(st){ repMonth=st.repMonth||null; incSel=st.incSel||null; spGroup=st.spGroup||null; spCat=st.spCat||null; }
+    const draw=INCOME_PAGE?renderIncomePage:SPEND_PAGE?renderSpendingPage:renderReports;
+    document.title=INCOME_PAGE?'Ledger income':SPEND_PAGE?'Ledger spending':'Ledger reports';
+    let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,150);});
+    draw(); return;
+  }
+  if(TXN_JUMP){
+    const tx=S.txns.find(x=>x.id===TXN_JUMP);
+    history.replaceState(null,'',location.pathname);
+    if(tx){
+      S.filter=tx.acct; revealId=tx.id; selId=tx.id;
+      const f=ss.get('from'); jumpFrom=PAGES.some(p=>p[0]===f&&f)?f:'#reports';
+      render(); jump(tx.id); return;
+    }
+  }
   render();
 })();
 })();
