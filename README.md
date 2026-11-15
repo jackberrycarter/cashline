@@ -53,8 +53,17 @@ iterated. Same story as my
   a report page can never overwrite your data
 - Payee → category auto-guessing, duplicate detection, a spending chart,
   one-step undo, payee filter, arithmetic in amount fields (`750-350`)
-- A separate retirement projection page (401k-style accounts with employer
-  match, plus home equity) at `/retirement.html` — stored in that browser only
+- **Retirement planner** inside the ledger (`/#retirement`, saved with the
+  ledger): 401k/Roth accounts with employer match and contribution start/end
+  dates, home equity, Social Security for you and a partner (including the
+  gap years if one of you retires first), a "sell and downsize" scenario,
+  and a separate card for a kid's retirement. Includes a month-by-month net
+  worth chart built from the same forecast as the register
+- A read-only **phone view** (`/#phone`): balance, the next 30 days and
+  whether you'll dip under your floor
+- A dark "Midnight" theme, a stale-tab guard (a tab left open can't save an
+  old copy over newer data), and a "Find the cause" button that walks the
+  bank's whole history to explain a gap between the bank and the ledger
 
 ## Running it
 
