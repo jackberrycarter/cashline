@@ -28,7 +28,9 @@ iterated. Same story as my
   one rule ("Generate this"), or one occurrence at a time ("Add next")
 - Hand-edited rows survive regeneration, and deleted occurrences stay deleted
 - **Linked transfers** between your own accounts — both legs created
-  together, deleted together, and kept balanced if you correct the amount
+  together, deleted together, and kept balanced if you correct the amount.
+  Incoming transfers into your budgeted account can optionally refill a
+  specific budget envelope (handy for shared purchases / reimbursements)
 - **Bank sync** via [SimpleFIN Bridge](https://beta-bridge.simplefin.org/)
   (optional): pulls real transactions, clears what matches, adds what's
   missing (categorized from that payee's history), and leaves mismatches visible instead of papering over them
@@ -46,24 +48,36 @@ iterated. Same story as my
 - Keyboard-first entry: a new transaction opens straight into Payee, Tab
   accepts the top payee/category suggestion and moves on, and a repeat payee
   fills in the category it was last given
-- **Reports, Income and Spending pages** in the same tab: budget vs actual,
-  money in/out by month, a 12-month balance forecast, income by source, and a
-  spending donut that drills from group → category → transactions. Click a
-  transaction to jump to it in the register, and Back to return. Read-only, so
-  a report page can never overwrite your data
-- Payee → category auto-guessing, duplicate detection, a spending chart,
-  one-step undo, payee filter, arithmetic in amount fields (`750-350`)
+- **Unified Reports page** (`/#reports`, read-only) with three sub-tabs:
+  - **Overview:** Summary tiles, side-by-side interactive **Money In** (by
+    source) and **Money Out** donuts (with a **By Category / By Payee**
+    toggle — click any slice to drill down and list transactions, click a
+    transaction to jump straight to it in the register), plus **Budget vs.
+    Actual** bars
+  - **Trends:** A live plain-English month-to-date pace summary (ahead/behind
+    last month's pace + biggest category movers), monthly Money In vs. Out
+    bars, and a clickable month-over-month Trends table
+  - **Forecast & Net Worth:** Balance forecast through your fill-through
+    horizon and a month-by-month net worth chart with numbered debt payoff
+    milestones
+- Payee → category auto-guessing, duplicate-entry guard on amount edits,
+  one-step undo, payee filter, fixed-width register columns, arithmetic in
+  amount fields (`750-350`)
 - **Retirement planner** inside the ledger (`/#retirement`, saved with the
   ledger): 401k/Roth accounts with employer match and contribution start/end
   dates, home equity, Social Security for you and a partner (including the
   gap years if one of you retires first), a "sell and downsize" scenario,
-  and a separate card for a kid's retirement. Includes a month-by-month net
-  worth chart built from the same forecast as the register
-- A read-only **phone view** (`/#phone`): balance, the next 30 days and
-  whether you'll dip under your floor
-- A dark "Midnight" theme, a stale-tab guard (a tab left open can't save an
-  old copy over newer data), and a "Find the cause" button that walks the
-  bank's whole history to explain a gap between the bank and the ledger
+  and a separate card for a kid's retirement
+- **Dark HUD theme & responsive full-editing mobile view:** Embedded fonts
+  (no external CDN dependencies), collapsible left accounts sidebar on
+  desktop, Settings popover (text size, dark/light toggle, export/import),
+  and an automatic phone layout (`<= 820px`) with slide-over accounts,
+  stacked transaction cards, a thumb-friendly full-edit bottom sheet, 4-tab
+  bottom navigation, and Add-to-Home-Screen support. Also keeps a compact
+  read-only **phone glance view** (`/#phone`)
+- A stale-tab guard (a tab left open can't save an old copy over newer data),
+  and a "Find the cause" button that walks the bank's whole history to
+  explain a gap between the bank and the ledger
 
 ## Running it
 
