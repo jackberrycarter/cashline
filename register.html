@@ -5,8 +5,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ledger">
-<title>Ledger</title>
+<meta name="apple-mobile-web-app-title" content="Cashline">
+<title>Cashline</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='%237cf0c2' stroke='%23141822' stroke-width='3'/%3E%3Ctext x='16' y='23' font-family='Arial,Helvetica,sans-serif' font-size='19' font-weight='800' fill='%23141822' text-anchor='middle'%3E%24%3C/text%3E%3C/svg%3E">
 </head>
 <div id="root"></div>
@@ -2969,11 +2969,11 @@ function hudNavHTML(cur, isLedger, curAcctName){
     const on=h===cur;
     return `<button class="${on?'on':''}" data-page="${h}"${on?' disabled':''}>${esc(l)}</button>`;
   }).join('');
-  const pageTitle=isLedger?(curAcctName||'All Accounts'):((PAGES.find(p=>p[0]===cur)||[0,'Ledger'])[1]);
+  const pageTitle=isLedger?(curAcctName||'All Accounts'):((PAGES.find(p=>p[0]===cur)||[0,'Cashline'])[1]);
   const brand=isLedger
-    ?`<div class="hud-brand d-only"><span class="hud-badge">$</span><span class="hud-title">Ledger</span></div>
+    ?`<div class="hud-brand d-only"><span class="hud-badge">$</span><span class="hud-title">Cashline</span></div>
       <button id="mAcctBtn" class="m-only" title="Switch account"><span class="hud-badge">$</span><span class="m-aname">${esc(pageTitle)}</span><span class="m-caret">&#9662;</span></button>`
-    :`<div class="hud-brand"><span class="hud-badge">$</span><span class="hud-title">${esc(isMobile()?pageTitle:'Ledger')}</span></div>`;
+    :`<div class="hud-brand"><span class="hud-badge">$</span><span class="hud-title">${esc(isMobile()?pageTitle:'Cashline')}</span></div>`;
   const thBtn=`<button id="themeBtn" class="${themeOpen?'on':''}" title="Choose color theme (${esc(currentTheme().name)})"><span class="th-dot" aria-hidden="true"></span><span class="th-lbl">Theme</span></button>`;
   const right=isLedger
     ?`<button id="mSyncBtn" class="m-only" title="Sync with bank">Sync</button>
@@ -4449,7 +4449,7 @@ function renderPhone(){
       <div class="num"><span class="ph-big2">${money(have)}</span><div class="ph-sub">of ${money(g.target)}</div></div></div>
       <div class="ph-bar" role="img" aria-label="${Math.round(pc)} percent"><i style="width:${pc.toFixed(1)}%"></i></div></div>`; }).join('');
   ROOT.innerHTML=`<div class="reports phone">
-    <div class="ph-top"><b>Ledger</b><span class="ph-sub">${phMD(today)}</span><span class="grow"></span><button id="phRefresh" class="mini">Refresh</button></div>
+    <div class="ph-top"><b>Cashline</b><span class="ph-sub">${phMD(today)}</span><span class="grow"></span><button id="phRefresh" class="mini">Refresh</button></div>
     <div class="ph-card ph-hero">
       <div class="ph-k">${esc(a.name||'Checking')}</div>
       <div class="ph-big num ${now<0?'neg':''}">${money(now)}</div>
@@ -6610,7 +6610,7 @@ ROOT.addEventListener('scroll',e=>{
     if(st){ repMonth=st.repMonth||null; incSel=st.incSel||null; spGroup=st.spGroup||null; spCat=st.spCat||null; spView=st.spView||'month'; repTab=st.repTab||'overview'; spMode=st.spMode||'cat'; spPayee=st.spPayee||null; }
     if(RETIRE_PAGE) retBoot();
     const draw=PHONE_PAGE?renderPhone:RETIRE_PAGE?renderRetirement:MONEY_PAGE?renderMoneyPage:renderReports;
-    document.title=PHONE_PAGE?'Ledger':RETIRE_PAGE?'Ledger retirement':MONEY_PAGE?'Ledger income & spending':'Ledger reports';
+    document.title=PHONE_PAGE?'Cashline':RETIRE_PAGE?'Cashline — Retirement':MONEY_PAGE?'Cashline — Income & Spending':'Cashline — Reports';
     let rz; window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,150);});
     draw(); return;
   }

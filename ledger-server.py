@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ledger server. Serves register.html and stores the ledger as a real
+Cashline server. Serves register.html and stores the ledger as a real
 file on disk, so it can actually be backed up.
 
 Standard library only - no pip, no venv, no dependencies.
