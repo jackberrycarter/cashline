@@ -22,14 +22,24 @@ Bind to the LAN only. Do not port-forward this and do not put it behind a
 public tunnel; it has no authentication and it is your household finances.
 """
 
-import argparse, json, os, shutil, sys, tempfile, datetime, threading
-import base64, urllib.request, urllib.error
+import argparse
+import contextlib
+import base64
+import datetime
+import json
+import os
+import shutil
+import sys
+import tempfile
+import threading
+import urllib.error
+import urllib.request
 from urllib.parse import urlsplit, urlunsplit, parse_qs
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 LOCK = threading.Lock()
-MAX_BODY = 8 * 1024 * 1024        # 8 MB ceiling; a big ledger is ~1 MB
-SNAPSHOTS = 30                    # rolling in-place snapshots
+MAX_BODY = 8 * 1024 * 1024  # 8 MB ceiling; a big ledger is ~1 MB
+SNAPSHOTS = 30  # rolling in-place snapshots
 ACCESS_URL_NAME = "simplefin-access-url"
 
 
@@ -50,6 +60,15 @@ class Handler(BaseHTTPRequestHandler):
     def _json(self, code, obj):
         self._send(code, json.dumps(obj).encode("utf-8"))
 
+    def _serve_page(self, name):
+        page = os.path.join(self.server.data_dir, name)
+        if not os.path.exists(page):
+            return self._send(
+                404, ("%s not found in data dir" % name).encode(), "text/plain"
+            )
+        with open(page, "rb") as fh:
+            return self._send(200, fh.read(), "text/html; charset=utf-8")
+
     @property
     def data_file(self):
         return os.path.join(self.server.data_dir, "ledger.json")
@@ -62,20 +81,10 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0].rstrip("/") or "/"
 
         if path in ("/", "/index.html"):
-            page = os.path.join(self.server.data_dir, "register.html")
-            if not os.path.exists(page):
-                return self._send(404, b"register.html not found in data dir", "text/plain")
-            with open(page, "rb") as fh:
-                body = fh.read()
-            return self._send(200, body, "text/html; charset=utf-8")
+            return self._serve_page("register.html")
 
         if path == "/retirement.html":
-            page = os.path.join(self.server.data_dir, "retirement.html")
-            if not os.path.exists(page):
-                return self._send(404, b"retirement.html not found in data dir", "text/plain")
-            with open(page, "rb") as fh:
-                body = fh.read()
-            return self._send(200, body, "text/html; charset=utf-8")
+            return self._serve_page("retirement.html")
 
         if path == "/api/ping":
             return self._json(200, {"ledger": True, "version": 1})
@@ -89,7 +98,7 @@ class Handler(BaseHTTPRequestHandler):
                 if not os.path.exists(self.data_file):
                     return self._json(200, {})
                 try:
-                    with open(self.data_file, "r", encoding="utf-8") as fh:
+                    with open(self.data_file, encoding="utf-8") as fh:
                         return self._send(200, fh.read().encode("utf-8"))
                 except Exception as exc:
                     return self._json(500, {"error": str(exc)})
@@ -104,8 +113,10 @@ class Handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length") or 0)
         except ValueError:
             return self._json(400, {"error": "bad length"})
-        if length <= 0 or length > MAX_BODY:
-            return self._json(413, {"error": "body too large or empty"})
+        if length <= 0:
+            return self._json(400, {"error": "empty body"})
+        if length > MAX_BODY:
+            return self._json(413, {"error": "body too large"})
 
         raw = self.rfile.read(length)
         try:
@@ -125,7 +136,7 @@ class Handler(BaseHTTPRequestHandler):
                     fh.write(raw)
                     fh.flush()
                     os.fsync(fh.fileno())
-                os.replace(tmp, self.data_file)          # atomic
+                os.replace(tmp, self.data_file)  # atomic
             except Exception as exc:
                 return self._json(500, {"error": str(exc)})
 
@@ -136,7 +147,7 @@ class Handler(BaseHTTPRequestHandler):
         access_path = os.path.join(self.server.data_dir, ACCESS_URL_NAME)
         if not os.path.exists(access_path):
             return self._json(503, {"error": "no bank access configured"})
-        with open(access_path, "r", encoding="utf-8") as fh:
+        with open(access_path, encoding="utf-8") as fh:
             access_url = fh.read().strip()
 
         try:
@@ -151,11 +162,14 @@ class Handler(BaseHTTPRequestHandler):
         want_pending = qs.get("pending", ["0"])[0] == "1"
 
         parts = urlsplit(access_url)
-        auth = base64.b64encode(("%s:%s" % (parts.username, parts.password)).encode()).decode()
+        auth = base64.b64encode(
+            ("%s:%s" % (parts.username, parts.password)).encode()
+        ).decode()
         netloc = parts.hostname + (":%d" % parts.port if parts.port else "")
         base = urlunsplit((parts.scheme, netloc, parts.path.rstrip("/"), "", ""))
         req = urllib.request.Request(
-            "%s/accounts?start-date=%d%s" % (base, since, "&pending=1" if want_pending else ""),
+            "%s/accounts?start-date=%d%s"
+            % (base, since, "&pending=1" if want_pending else ""),
             headers={
                 "Authorization": "Basic %s" % auth,
                 # SimpleFIN Bridge sits behind Cloudflare, which 403s
@@ -178,27 +192,29 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(502, {"error": "bank returned unreadable data"})
 
         # Trim to just what the register needs - never forward org/holdings.
-        out = {"accounts": [
-            {
-                "id": a.get("id"),
-                "name": a.get("name"),
-                "balance": a.get("balance"),
-                "balanceDate": a.get("balance-date"),
-                "transactions": [
-                    {
-                        "id": t.get("id"),
-                        "posted": t.get("posted"),
-                        "amount": t.get("amount"),
-                        "payee": t.get("payee") or t.get("description") or "",
-                        "memo": t.get("memo") or "",
-                        "pending": bool(t.get("pending")),
-                        "transactedAt": t.get("transacted_at"),
-                    }
-                    for t in a.get("transactions", [])
-                ],
-            }
-            for a in data.get("accounts", [])
-        ]}
+        out = {
+            "accounts": [
+                {
+                    "id": a.get("id"),
+                    "name": a.get("name"),
+                    "balance": a.get("balance"),
+                    "balanceDate": a.get("balance-date"),
+                    "transactions": [
+                        {
+                            "id": t.get("id"),
+                            "posted": t.get("posted"),
+                            "amount": t.get("amount"),
+                            "payee": t.get("payee") or t.get("description") or "",
+                            "memo": t.get("memo") or "",
+                            "pending": bool(t.get("pending")),
+                            "transactedAt": t.get("transacted_at"),
+                        }
+                        for t in a.get("transactions", [])
+                    ],
+                }
+                for a in data.get("accounts", [])
+            ]
+        }
         if data.get("errors"):
             out["bankErrors"] = data["errors"]
         return self._json(200, out)
@@ -209,20 +225,28 @@ class Handler(BaseHTTPRequestHandler):
             return
         snaps = os.path.join(self.server.data_dir, "snapshots")
         os.makedirs(snaps, exist_ok=True)
-        stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-        shutil.copy2(self.data_file, os.path.join(snaps, "ledger-%s.json" % stamp))
+        # Never overwrite an existing snapshot: a clock tick is not guaranteed to
+        # be unique (two saves in one second used to share a name).
+        stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        target = os.path.join(snaps, "ledger-%s.json" % stamp)
+        n = 1
+        while os.path.exists(target):
+            target = os.path.join(snaps, "ledger-%s-%d.json" % (stamp, n))
+            n += 1
+        shutil.copy2(self.data_file, target)
         keep = sorted(os.listdir(snaps))
         for old in keep[:-SNAPSHOTS]:
-            try:
+            with contextlib.suppress(OSError):
                 os.remove(os.path.join(snaps, old))
-            except OSError:
-                pass
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dir", default="/srv/ledger",
-                    help="holds register.html, ledger.json and snapshots/")
+    ap.add_argument(
+        "--dir",
+        default="/srv/ledger",
+        help="holds register.html, ledger.json and snapshots/",
+    )
     ap.add_argument("--port", type=int, default=8787)
     ap.add_argument("--host", default="0.0.0.0", help="use 0.0.0.0 for LAN access")
     args = ap.parse_args()
@@ -232,7 +256,10 @@ def main():
 
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     httpd.data_dir = os.path.abspath(args.dir)
-    print("ledger server on http://%s:%d  (data: %s)" % (args.host, args.port, httpd.data_dir))
+    print(
+        "ledger server on http://%s:%d  (data: %s)"
+        % (args.host, args.port, httpd.data_dir)
+    )
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

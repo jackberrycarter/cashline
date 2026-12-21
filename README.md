@@ -68,13 +68,16 @@ iterated. Same story as my
   dates, home equity, Social Security for you and a partner (including the
   gap years if one of you retires first), a "sell and downsize" scenario,
   and a separate card for a kid's retirement
-- **Dark HUD theme & responsive full-editing mobile view:** Embedded fonts
-  (no external CDN dependencies), collapsible left accounts sidebar on
-  desktop, Settings popover (text size, dark/light toggle, export/import),
-  and an automatic phone layout (`<= 820px`) with slide-over accounts,
-  stacked transaction cards, a thumb-friendly full-edit bottom sheet, 4-tab
-  bottom navigation, and Add-to-Home-Screen support. Also keeps a compact
-  read-only **phone glance view** (`/#phone`)
+- **Theme picker & responsive full-editing mobile view:** Six built-in color
+  themes (defaults to **Slate Blue** — plus Midnight, Forest, Graphite Amber,
+  Vice Neon, and Daylight) selectable from the top bar or Settings, embedded
+  fonts (no external CDN dependencies), collapsible left accounts sidebar on
+  desktop with drag-and-drop / button account reordering, Settings popover
+  (text size, theme, history, export/import), and an automatic phone layout
+  (`<= 820px`) with slide-over accounts, stacked transaction cards, a
+  thumb-friendly full-edit bottom sheet, 4-tab bottom navigation, and
+  Add-to-Home-Screen support. Also keeps a compact read-only **phone glance
+  view** (`/#phone`)
 - A stale-tab guard (a tab left open can't save an old copy over newer data),
   and a "Find the cause" button that walks the bank's whole history to
   explain a gap between the bank and the ledger
