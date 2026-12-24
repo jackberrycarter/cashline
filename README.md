@@ -1,5 +1,7 @@
 # Cashline
 
+**[View Full-Screen Screenshot Gallery](https://jackberrycarter.github.io/cashline/)**
+
 A self-hosted household budget register — a checkbook-style cash-flow ledger that
 projects your balance forward from your recurring bills and paychecks, so you
 can see the tight weeks coming before they arrive. Think YNAB4's register, if

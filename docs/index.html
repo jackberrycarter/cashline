@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cashline — Full-Screen Screenshots</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b1120;
+    --panel: #131c31;
+    --accent: #38bdf8;
+    --accent2: #34d399;
+    --text: #f3f6fc;
+    --dim: #b4c0d4;
+    --line: rgba(255,255,255,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1100px 600px at 15% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+                radial-gradient(900px 520px at 90% 0%, color-mix(in srgb, var(--accent2) 14%, transparent), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    font: 400 18px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 40px 28px 72px; }
+  .badge {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+  h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.06; letter-spacing: -0.02em; }
+  .lead { color: var(--dim); font-size: 20px; max-width: 72ch; margin-top: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px;
+    border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none;
+    background: var(--accent); color: #071018; transition: transform .15s, filter .15s;
+  }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .btn.ghost { background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--line); }
+  .hint { color: var(--dim); font-size: 15px; margin-top: 28px; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+    gap: 28px; margin-top: 22px;
+  }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    overflow: hidden; cursor: pointer; transition: transform .18s, border-color .18s, box-shadow .18s;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.42);
+  }
+  .card:hover, .card:focus-visible {
+    transform: translateY(-3px); border-color: var(--accent);
+    box-shadow: 0 24px 56px rgba(0,0,0,0.55); outline: none;
+  }
+  .thumb { position: relative; background: #05070c; aspect-ratio: 1456 / 1000; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .zoom-tag {
+    position: absolute; right: 14px; bottom: 14px; padding: 7px 14px; border-radius: 999px;
+    background: rgba(6,10,18,0.82); border: 1px solid rgba(255,255,255,0.22);
+    font-size: 14px; font-weight: 600; color: #fff; backdrop-filter: blur(8px);
+  }
+  .meta { padding: 20px 24px 24px; }
+  .meta h2 { font-size: 22px; margin-bottom: 8px; color: #fff; }
+  .meta p { font-size: 16px; color: var(--dim); }
+
+  /* Fullscreen Lightbox */
+  .lb {
+    position: fixed; inset: 0; z-index: 100; background: rgba(4,6,12,0.96);
+    display: none; flex-direction: column; padding: 18px 24px 22px; gap: 14px;
+  }
+  .lb.on { display: flex; }
+  .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .lb-title { font-size: 22px; font-weight: 700; }
+  .lb-sub { font-size: 16px; color: var(--dim); margin-top: 2px; }
+  .lb-btns { display: flex; gap: 10px; flex: none; }
+  .lb-btn {
+    border: 1px solid var(--line); background: rgba(255,255,255,0.1); color: #fff;
+    border-radius: 10px; padding: 10px 18px; font-size: 16px; font-weight: 600; cursor: pointer;
+  }
+  .lb-btn:hover { background: rgba(255,255,255,0.2); border-color: var(--accent); }
+  .lb-stage {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .lb-stage img {
+    max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 24px 70px rgba(0,0,0,0.8);
+  }
+  footer { margin-top: 48px; color: var(--dim); font-size: 15px; border-top: 1px solid var(--line); padding-top: 20px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">Self-Hosted Household Budget &amp; Cash-Flow Register</div>
+    <h1>Cashline</h1>
+    <p class="lead">A checkbook-style register and envelope budget that projects recurring bills a year ahead — one plain file on your own hardware, zero subscriptions.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/jackberrycarter/cashline">View Source on GitHub</a>
+      <a class="btn ghost" href="https://hall.justin-and-dad.workers.dev/#room-cashline-a1990">Back to the 3D Hall Room</a>
+    </div>
+    <p class="hint">Click any screenshot below to view it full-screen. Use Left / Right arrow keys to flip between views, or Esc to close.</p>
+    <section class="grid">
+      
+      <article class="card" onclick="openBox(0)" tabindex="0" role="button" aria-label="Open Running Register &amp; Cash-Flow Projections fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBox(0)}">
+        <div class="thumb">
+          <img src="screenshots/01_register.png" alt="Running Register &amp; Cash-Flow Projections" loading="lazy">
+          <span class="zoom-tag">Click for fullscreen</span>
+        </div>
+        <div class="meta">
+          <h2>Running Register &amp; Cash-Flow Projections</h2>
+          <p>Color-tiered running balance projected forward from recurring bills and paychecks, with cleared status, pending swipes, and bank-vs-ledger tabs.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox(1)" tabindex="0" role="button" aria-label="Open Reports Overview — Money In &amp; Money Out fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBox(1)}">
+        <div class="thumb">
+          <img src="screenshots/03_reports_overview.png" alt="Reports Overview — Money In &amp; Money Out" loading="lazy">
+          <span class="zoom-tag">Click for fullscreen</span>
+        </div>
+        <div class="meta">
+          <h2>Reports Overview — Money In &amp; Money Out</h2>
+          <p>Interactive side-by-side donuts by income source, spending category, or payee, plus Budget vs. Actual bars.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox(2)" tabindex="0" role="button" aria-label="Open YNAB4-Style Envelope Budget fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBox(2)}">
+        <div class="thumb">
+          <img src="screenshots/02_budget.png" alt="YNAB4-Style Envelope Budget" loading="lazy">
+          <span class="zoom-tag">Click for fullscreen</span>
+        </div>
+        <div class="meta">
+          <h2>YNAB4-Style Envelope Budget</h2>
+          <p>Assign money to envelopes each month with visual progress bars and Ready to Assign always derived straight from your real balance.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox(3)" tabindex="0" role="button" aria-label="Open 12-Month Balance Forecast &amp; Net Worth fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBox(3)}">
+        <div class="thumb">
+          <img src="screenshots/05_reports_forecast.png" alt="12-Month Balance Forecast &amp; Net Worth" loading="lazy">
+          <span class="zoom-tag">Click for fullscreen</span>
+        </div>
+        <div class="meta">
+          <h2>12-Month Balance Forecast &amp; Net Worth</h2>
+          <p>Stepped balance projection through your fill-through horizon alongside a rising net worth curve with numbered debt-payoff milestones.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox(4)" tabindex="0" role="button" aria-label="Open Live Pace Summary &amp; Monthly Trends fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBox(4)}">
+        <div class="thumb">
+          <img src="screenshots/04_reports_trends.png" alt="Live Pace Summary &amp; Monthly Trends" loading="lazy">
+          <span class="zoom-tag">Click for fullscreen</span>
+        </div>
+        <div class="meta">
+          <h2>Live Pace Summary &amp; Monthly Trends</h2>
+          <p>Plain-English month-to-date pace callout comparing this month against last month, with Money In vs. Money Out bars.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox(5)" tabindex="0" role="button" aria-label="Open Built-In Retirement Planner fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBox(5)}">
+        <div class="thumb">
+          <img src="screenshots/06_retirement.png" alt="Built-In Retirement Planner" loading="lazy">
+          <span class="zoom-tag">Click for fullscreen</span>
+        </div>
+        <div class="meta">
+          <h2>Built-In Retirement Planner</h2>
+          <p>Models 401(k)/Roth growth with employer match, home equity, Social Security gap years, and a sell-and-downsize scenario.</p>
+        </div>
+      </article>
+    </section>
+    <footer>
+      Built by <a href="https://github.com/jackberrycarter">jackberrycarter</a> · Open source under MIT ·
+      Also see <a href="https://jackberrycarter.github.io/cashline/">Cashline</a>,
+      <a href="https://jackberrycarter.github.io/lifeline/">Lifeline</a>,
+      <a href="https://jackberrycarter.github.io/playline/">Playline</a>, and
+      <a href="https://jackberrycarter.github.io/mission-control/">Mission Control</a>.
+    </footer>
+  </div>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full-screen screenshot viewer">
+    <div class="lb-top">
+      <div>
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-sub" id="lbSub"></div>
+      </div>
+      <div class="lb-btns">
+        <button class="lb-btn" onclick="step(-1)">&larr; Prev</button>
+        <button class="lb-btn" onclick="step(1)">Next &rarr;</button>
+        <button class="lb-btn" onclick="closeBox()">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-stage" onclick="if(event.target===this)closeBox()">
+      <img id="lbImg" alt="">
+    </div>
+  </div>
+
+<script>
+const ITEMS = [{"src": "screenshots/01_register.png", "title": "Running Register & Cash-Flow Projections", "desc": "Color-tiered running balance projected forward from recurring bills and paychecks, with cleared status, pending swipes, and bank-vs-ledger tabs."}, {"src": "screenshots/03_reports_overview.png", "title": "Reports Overview \u2014 Money In & Money Out", "desc": "Interactive side-by-side donuts by income source, spending category, or payee, plus Budget vs. Actual bars."}, {"src": "screenshots/02_budget.png", "title": "YNAB4-Style Envelope Budget", "desc": "Assign money to envelopes each month with visual progress bars and Ready to Assign always derived straight from your real balance."}, {"src": "screenshots/05_reports_forecast.png", "title": "12-Month Balance Forecast & Net Worth", "desc": "Stepped balance projection through your fill-through horizon alongside a rising net worth curve with numbered debt-payoff milestones."}, {"src": "screenshots/04_reports_trends.png", "title": "Live Pace Summary & Monthly Trends", "desc": "Plain-English month-to-date pace callout comparing this month against last month, with Money In vs. Money Out bars."}, {"src": "screenshots/06_retirement.png", "title": "Built-In Retirement Planner", "desc": "Models 401(k)/Roth growth with employer match, home equity, Social Security gap years, and a sell-and-downsize scenario."}];
+let idx = 0;
+const lb = document.getElementById('lb');
+function show() {
+  const it = ITEMS[idx];
+  document.getElementById('lbImg').src = it.src;
+  document.getElementById('lbImg').alt = it.title;
+  document.getElementById('lbTitle').textContent = `${it.title} (${idx + 1} / ${ITEMS.length})`;
+  document.getElementById('lbSub').textContent = it.desc;
+}
+function openBox(i) { idx = i; show(); lb.classList.add('on'); }
+function closeBox() { lb.classList.remove('on'); }
+function step(d) { idx = (idx + d + ITEMS.length) % ITEMS.length; show(); }
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('on')) return;
+  if (e.key === 'Escape') closeBox();
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+});
+</script>
+</body>
+</html>
