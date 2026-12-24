@@ -7,6 +7,54 @@ projects your balance forward from your recurring bills and paychecks, so you
 can see the tight weeks coming before they arrive. Think YNAB4's register, if
 it lived on a box in your house instead of someone else's cloud.
 
+## Easy Install (Windows 11, Linux, or Docker)
+
+Cashline is pure Python with zero third-party packages — no Docker required on
+Windows or Linux, and a built-in **First-Run Setup Wizard** walks you through
+picking a theme, adding your accounts, entering your paycheck & regular bills,
+optional bank sync, and starter budget categories (or trying it with one-click
+sample data first).
+
+### Windows 11 (Recommended — no Docker, no terminal hunting)
+
+**Option A — One-line PowerShell install:** Press `Win + X`, pick **Terminal**,
+paste this, and hit Enter:
+
+```powershell
+irm https://raw.githubusercontent.com/jackberrycarter/cashline/main/install-windows.ps1 | iex
+```
+
+**Option B — Download & double-click:** Click **Code → Download ZIP** above,
+extract it, and double-click **`Install-Cashline.bat`**.
+
+The installer installs Python automatically if you don't have it yet, sets
+Cashline to run quietly in the background on login (with Start Menu shortcuts
+and an Uninstaller), and opens the Setup Wizard straight in your browser at
+`http://localhost:8787`. By default it stays on **this PC only** (zero
+firewall popups), with an optional yes/no prompt during install if you also
+want phones on your home Wi-Fi to connect.
+
+### Linux / macOS
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/jackberrycarter/cashline/main/install.sh | bash
+```
+
+Sets up a background service (`systemd --user`, no `sudo` needed), leaves any
+existing budget data untouched, and prints the link to open the Setup Wizard.
+
+### Docker Compose
+
+```bash
+git clone https://github.com/jackberrycarter/cashline.git
+cd cashline
+docker compose up -d
+```
+
+Then open `http://localhost:8787` (your data is stored in `./data`).
+
+---
+
 ## Why this exists
 
 I used to use YNAB4. It's long discontinued, and the modern replacements
@@ -23,6 +71,12 @@ iterated. Same story as my
 
 ## What it does
 
+- **First-run Setup Wizard & Sample Data sandbox:** Fresh installs open a
+  guided 5-step wizard (theme & text size, accounts & balances, paychecks &
+  regular bills, optional SimpleFIN setup-token claiming, and starter budget
+  categories) that automatically fills your forward register — or lets you
+  explore with one-click sample data first. Re-openable anytime from
+  **Settings → Setup Wizard** without touching existing transactions
 - A register per account with a running balance, color-tiered so low
   stretches stand out while you scroll
 - **Recurring rules** (weekly / biweekly / monthly / etc.) that fill the
@@ -84,29 +138,31 @@ iterated. Same story as my
   and a "Find the cause" button that walks the bank's whole history to
   explain a gap between the bank and the ledger
 
-## Running it
+## Running manually (advanced)
 
 Needs Python 3. That's it — the server is stdlib only, the app is one HTML
 file with vanilla JS, no build step.
 
 ```bash
 python3 ledger-server.py --dir ./data --port 8787
-# copy register.html (and retirement.html) into ./data first
 ```
 
-Then visit `http://<host>:8787`. For a permanent install there's an example
-hardened systemd unit in `contrib/ledger.service`, and `deploy-ledger.sh`
-for pushing app updates with a rolling backup of the previous version.
+Then visit `http://<host>:8787`. For a permanent system-wide Linux install
+there's an example hardened systemd unit in `contrib/ledger.service`, and
+`deploy-ledger.sh` for pushing app updates with a rolling backup of the
+previous version.
 
 Opened directly from disk with no server, `register.html` still works — it
 falls back to saving in the browser's local storage.
 
 ### Bank sync (optional)
 
-Get a SimpleFIN setup token, claim it for an access URL, and put that URL
-alone in a file named `simplefin-access-url` in the data dir (`chmod 600`).
-The server reads it there and never sends it to the browser. The first sync
-on each account asks which bank account it maps to.
+Open **Settings → Setup Wizard → Bank Sync** and paste a SimpleFIN Setup Token
+— Cashline claims it automatically, tests the connection live, and saves the
+access URL privately in your data dir (`simplefin-access-url`, `chmod 600`,
+never sent to the browser). You can also drop a pre-claimed URL into
+`simplefin-access-url` by hand. The first sync on each account asks which bank
+account it maps to.
 
 ## Security
 

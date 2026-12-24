@@ -2377,6 +2377,206 @@ html,body{height:100%;height:100dvh;margin:0;background:#131922}
   #root:not(.dark) .m-bnav{box-shadow:0 -3px 12px rgba(15,23,42,.10)}
   #root:not(.dark) button.m-fab{border-color:rgba(15,23,42,.20);box-shadow:0 6px 18px rgba(15,23,42,.24)}
 }
+
+/* ---- Demo Banner & Setup Wizard ---- */
+#root .demobar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:10px 18px;
+  background:linear-gradient(90deg,rgba(var(--acc-rgb),.22),rgba(var(--acc2-rgb),.18));
+  border-bottom:2px solid var(--accent);
+  color:var(--text);
+  font-size:max(15px,var(--fs));
+  flex:0 0 auto;
+}
+#root .demobar .db-msg{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#root .demobar .db-pill{
+  font-family:var(--disp);font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  font-size:13px;padding:3px 9px;border-radius:999px;
+  background:var(--accent);color:var(--accentink);
+}
+#root .demobar .db-acts{display:flex;gap:8px;flex-wrap:wrap}
+#root .demobar button{padding:7px 14px;font-size:14px;font-weight:700}
+#root .demobar button.db-primary{background:var(--accent);color:var(--accentink);border-color:transparent}
+#root .wiz-toast{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 18px;
+  background:rgba(74,222,128,.16);
+  border-bottom:1px solid rgba(74,222,128,.45);
+  color:var(--text);font-size:max(15px,var(--fs));flex:0 0 auto;
+}
+#root .wiz-toast button{padding:4px 10px;font-size:14px}
+
+#root .wiz-wrap{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(5,9,18,.74);
+  backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  padding:18px;
+}
+#root:not(.dark) .wiz-wrap{background:rgba(15,23,42,.52)}
+#root .wiz-card{
+  width:min(820px,100%);
+  max-height:92vh;
+  display:flex;flex-direction:column;
+  background:var(--bar);
+  color:var(--text);
+  border:1.5px solid var(--barborder);
+  border-radius:16px;
+  box-shadow:0 24px 64px rgba(0,0,0,.55);
+  overflow:hidden;
+  font-size:max(16px,var(--fs));
+}
+#root .wiz-hd{
+  padding:18px 24px 14px;
+  border-bottom:1px solid var(--line);
+  background:var(--bg);
+  flex:0 0 auto;
+}
+#root .wiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#root .wiz-brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--disp);font-size:22px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+}
+#root .wiz-badge{
+  font-size:12px;padding:3px 9px;border-radius:999px;
+  background:rgba(var(--acc-rgb),.18);color:var(--accent);border:1px solid rgba(var(--acc-rgb),.45);
+  font-weight:700;letter-spacing:.05em;
+}
+#root .wiz-x{padding:6px 12px;font-size:15px}
+#root .wiz-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#root .wiz-st{
+  display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:8px;
+  border:1px solid var(--line);background:rgba(255,255,255,.03);
+  color:var(--dim);font-size:13px;font-weight:700;cursor:pointer;text-align:left;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#root:not(.dark) .wiz-st{background:#fff}
+#root .wiz-st .wn{
+  width:22px;height:22px;border-radius:50%;flex:0 0 auto;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.08);font-size:12px;font-weight:800;
+}
+#root:not(.dark) .wiz-st .wn{background:#e2e8f0;color:#334155}
+#root .wiz-st.on{border-color:var(--accent);background:rgba(var(--acc-rgb),.16);color:var(--text)}
+#root .wiz-st.on .wn{background:var(--accent);color:var(--accentink)}
+#root .wiz-st.done{color:var(--text);border-color:rgba(var(--acc-rgb),.38)}
+#root .wiz-st.done .wn{background:var(--in);color:#062312}
+
+#root .wiz-body{
+  padding:22px 24px;overflow-y:auto;flex:1 1 auto;
+  display:flex;flex-direction:column;gap:18px;
+}
+#root .wiz-h2{font-family:var(--disp);font-size:26px;font-weight:800;letter-spacing:.03em;margin:0;line-height:1.15}
+#root .wiz-lead{margin:4px 0 0;color:var(--dim);font-size:max(15px,calc(var(--fs) + 0px));line-height:1.5}
+#root .wiz-note{
+  padding:12px 14px;border-radius:10px;
+  background:rgba(var(--acc-rgb),.12);border:1px solid rgba(var(--acc-rgb),.35);
+  color:var(--text);font-size:15px;line-height:1.45;
+}
+#root .wiz-note.ok{background:rgba(74,222,128,.13);border-color:rgba(74,222,128,.45)}
+#root .wiz-note.err{background:rgba(255,77,94,.13);border-color:rgba(255,77,94,.45)}
+#root .wiz-sec{display:flex;flex-direction:column;gap:10px}
+#root .wiz-sec-h{
+  font-family:var(--disp);font-size:16px;font-weight:800;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--dim);margin:0;
+}
+
+#root .wiz-th-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#root .wiz-th{
+  display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;
+  border:1.5px solid var(--line);background:var(--bg);color:var(--text);
+  text-align:left;cursor:pointer;white-space:normal;
+}
+#root .wiz-th:hover{border-color:rgba(var(--acc-rgb),.6)}
+#root .wiz-th.on{border-color:var(--accent);background:rgba(var(--acc-rgb),.15);box-shadow:0 0 0 1px var(--accent)}
+
+#root .wiz-fs-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#root .wiz-pill-row{display:flex;gap:8px;flex-wrap:wrap}
+#root .wiz-pill{
+  padding:8px 13px;border-radius:999px;font-size:14px;font-weight:700;
+  border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;
+}
+#root .wiz-pill:hover{border-color:var(--accent)}
+#root .wiz-pill.on{background:var(--accent);color:var(--accentink);border-color:transparent}
+
+#root .wiz-demo-box{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:14px 16px;border-radius:12px;
+  border:1.5px dashed rgba(var(--acc-rgb),.55);
+  background:rgba(var(--acc-rgb),.07);
+}
+#root .wiz-demo-box b{display:block;font-size:16px;margin-bottom:2px}
+#root .wiz-demo-box span{font-size:14px;color:var(--dim)}
+
+#root .wiz-row-list{display:flex;flex-direction:column;gap:10px}
+#root .wiz-item{
+  display:grid;gap:10px;align-items:end;
+  padding:12px 14px;border-radius:10px;
+  background:var(--bg);border:1px solid var(--line);
+}
+#root .wiz-item.acct-row{grid-template-columns:1.6fr 1fr auto auto}
+#root .wiz-item.bill-row{grid-template-columns:1.4fr 0.85fr 1fr 0.95fr 1.2fr auto}
+#root .wiz-fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+#root .wiz-fld label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+#root .wiz-fld input,#root .wiz-fld select{
+  width:100%;padding:9px 11px;font-size:15px;border-radius:8px;
+}
+#root .wiz-rad{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 10px;
+  border-radius:8px;border:1px solid var(--line);cursor:pointer;font-size:14px;font-weight:600;
+  white-space:nowrap;
+}
+#root .wiz-rad input{width:17px;height:17px;accent-color:var(--accent);margin:0}
+#root .wiz-del{
+  padding:9px 11px;color:var(--neg);border-color:rgba(255,77,94,.4);
+  background:rgba(255,77,94,.08);font-weight:700;
+}
+
+#root .wiz-cat-grp{margin-bottom:10px}
+#root .wiz-cat-gh{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+#root .wiz-cat-grid{display:flex;flex-wrap:wrap;gap:7px}
+#root .wiz-cat-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:8px;
+  border:1px solid var(--line);background:var(--bg);color:var(--text);
+  font-size:14px;font-weight:600;cursor:pointer;
+}
+#root .wiz-cat-chip.on{border-color:var(--accent);background:rgba(var(--acc-rgb),.16)}
+#root .wiz-cat-chip input{width:16px;height:16px;accent-color:var(--accent);margin:0}
+
+#root .wiz-sum-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#root .wiz-sum-card{
+  padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);
+}
+#root .wiz-sum-card .sk{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+#root .wiz-sum-card .sv{font-size:17px;font-weight:700;margin-top:4px}
+
+#root .wiz-ft{
+  padding:14px 24px;border-top:1px solid var(--line);background:var(--bg);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  flex:0 0 auto;
+}
+#root .wiz-ft-l,#root .wiz-ft-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#root .wiz-btn{padding:10px 18px;font-size:16px;font-weight:700;border-radius:9px}
+#root .wiz-btn.primary{
+  background:var(--accent);color:var(--accentink);border-color:transparent;
+  padding:11px 22px;
+}
+#root .wiz-link{
+  background:transparent;border:0;box-shadow:none;color:var(--dim);
+  font-size:14px;font-weight:600;padding:6px 8px;text-decoration:underline;
+}
+#root .wiz-link:hover{color:var(--text)}
+
+@media (max-width: 720px){
+  #root .wiz-wrap{padding:8px}
+  #root .wiz-hd,#root .wiz-body,#root .wiz-ft{padding-left:14px;padding-right:14px}
+  #root .wiz-steps{grid-template-columns:repeat(5,1fr);gap:4px}
+  #root .wiz-st span.wl{display:none}
+  #root .wiz-st{justify-content:center;padding:7px 4px}
+  #root .wiz-th-grid{grid-template-columns:1fr 1fr}
+  #root .wiz-item.acct-row,#root .wiz-item.bill-row{grid-template-columns:1fr}
+  #root .wiz-sum-grid{grid-template-columns:1fr}
+}
 </style>
 
 <script>
@@ -2566,9 +2766,12 @@ const payeeSuggest=(q,skipId)=>{
     .sort((a,b)=>(b.toLowerCase().startsWith(k)-a.toLowerCase().startsWith(k))||(cnt.get(b)-cnt.get(a))||a.localeCompare(b))
     .slice(0,12);
 };
+const hiddenCatSet=()=>new Set((S.budget&&S.budget.hiddenCats)||[]);
 const catSuggest=q=>{
-  const k=q.trim().toLowerCase(); if(!k) return CATS.slice();
-  return CATS.filter(c=>c.toLowerCase().includes(k))
+  const hid=hiddenCatSet();
+  const pool=CATS.filter(c=>!hid.has(c));
+  const k=q.trim().toLowerCase(); if(!k) return pool.slice();
+  return pool.filter(c=>c.toLowerCase().includes(k))
     .sort((a,b)=>(b.toLowerCase().startsWith(k)-a.toLowerCase().startsWith(k))||
       ((b.split(': ')[1]||'').toLowerCase().startsWith(k)-(a.split(': ')[1]||'').toLowerCase().startsWith(k)));
 };
@@ -3281,6 +3484,8 @@ function render(){
 
   ROOT.innerHTML=`
   ${store.ok?'':`<div class="warnbar">Not saving right now. Changes will be lost on reload. Open <b>Settings</b> &rarr; <b>Export</b> to keep a copy.</div>`}
+  ${S.isDemo?`<div class="demobar"><div class="db-msg"><span class="db-pill">Sample Data</span><span>You're exploring with fake numbers. Ready to set up your real budget?</span></div><div class="db-acts"><button id="demoRealBtn" class="db-primary">Start Real Setup</button><button id="demoClearBtn">Clear Sample Data</button></div></div>`:''}
+  ${wizToast?`<div class="wiz-toast"><span>${esc(wizToast)}</span><button id="wizToastX" title="Dismiss">&times;</button></div>`:''}
   ${hudNavHTML('', true, curName)}
   <div id="mBackdrop" class="m-backdrop${mSideOpen?' show':''}"></div>
   <div class="main-split">
@@ -3408,6 +3613,7 @@ function render(){
   if(settingsOpen) drawSettings();
   if(themeOpen) drawThemePicker();
   if(mEditId) drawMobileEdit();
+  if(wizOpen) drawWizard();
 }
 
 /* Row stripe = the category group's color on the Spending page (same
@@ -3571,7 +3777,7 @@ function ensureBudget(){
 function mergeBudgetCats(){
   ((S.budget&&S.budget.cats)||[]).forEach(c=>{ if(!CATS.includes(c)) CATS.splice(CATS.indexOf('Uncategorized'),0,c); });
 }
-const envCats=()=>CATS.filter(c=>!ENV_SKIP.has(c)&&!isIncCat(c));
+const envCats=()=>{ const hid=hiddenCatSet(); return CATS.filter(c=>!ENV_SKIP.has(c)&&!isIncCat(c)&&!hid.has(c)); };
 const isRealRow=t=>t.date<=TODAY()&&(t.cleared||!t.ruleId);
 /* Which envelope a row in the budgeted account belongs to, or null. */
 function envOf(t,xferSib){
@@ -6170,6 +6376,9 @@ function drawSettings(){
         <button id="exp">Export</button>
         <button id="imp">Import</button>
       </div>
+    </div>
+    <div class="st-row">
+      <button id="runWizBtn" style="width:100%;padding:8px 10px;font-weight:700">Setup Wizard</button>
     </div>`;
   ROOT.appendChild(el);
   positionPanel(el,btn);
@@ -6184,6 +6393,682 @@ function drawSettings(){
   el.querySelector('#darkbtn').onclick=e=>{ e.stopPropagation(); openThemePicker(); };
   el.querySelector('#exp').onclick=()=>{ closeSettings(); exp(); };
   el.querySelector('#imp').onclick=()=>{ closeSettings(); imp(); };
+  el.querySelector('#runWizBtn').onclick=()=>{ closeSettings(); openWizard(true); };
+}
+
+/* ---- First-Run & Re-Runnable Setup Wizard ---- */
+let wizOpen=false, wizStep=1, wizExisting=false, wizToast='', wizDraft=null, wizOrigLook=null;
+let wizSf={checked:false, configured:false, busy:false, msg:'', ok:false, accounts:[]};
+
+const WIZ_BILL_PRESETS=[
+  {label:'Rent / Mortgage', payee:'Rent / Mortgage', cat:'Monthly Bills: Rent/Mortgage', freq:'monthly', day:1},
+  {label:'Electricity', payee:'Electric Bill', cat:'Monthly Bills: Electricity', freq:'monthly', day:15},
+  {label:'Internet', payee:'Internet', cat:'Monthly Bills: Internet', freq:'monthly', day:10},
+  {label:'Phone', payee:'Phone Bill', cat:'Monthly Bills: Phone', freq:'monthly', day:18},
+  {label:'Car Payment', payee:'Car Payment', cat:'Monthly Bills: Car Payment', freq:'monthly', day:5},
+  {label:'Car Insurance', payee:'Car Insurance', cat:'Monthly Bills: Car Insurance', freq:'monthly', day:12},
+  {label:'Groceries', payee:'Groceries', cat:'Everyday Expenses: Groceries/Gas', freq:'weekly', wd:6},
+  {label:'Subscriptions', payee:'Streaming & Subscriptions', cat:'Monthly Bills: Subscriptions', freq:'monthly', day:20},
+];
+
+const WIZ_STARTER_CATS=[
+  'Monthly Bills: Rent/Mortgage','Monthly Bills: Electricity','Monthly Bills: Natural Gas/Propane/Oil',
+  'Monthly Bills: Water','Monthly Bills: Internet','Monthly Bills: Cable TV','Monthly Bills: Phone',
+  'Monthly Bills: Car Payment','Monthly Bills: Car Insurance','Monthly Bills: Subscriptions',
+  'Monthly Bills: Debt Payments','Everyday Expenses: Groceries/Gas','Everyday Expenses: Household',
+  'Everyday Expenses: Spending Money','Everyday Expenses: Allowance','Everyday Expenses: Video Games/PlayStation',
+  'Rainy Day Funds: Car Repairs','Rainy Day Funds: Medical','Savings Goals: Emergency Fund'
+];
+
+function horizonMonthsOut(months){
+  const d=new Date(); d.setMonth(d.getMonth()+months); return iso(d);
+}
+
+async function wizCheckServerStatus(){
+  if(store.mode!=='server'){ wizSf.checked=true; wizSf.configured=false; return; }
+  try{
+    const r=await fetch('./api/setup/status',{cache:'no-store'});
+    if(r.ok){ const j=await r.json(); wizSf.configured=!!j.bankSyncConfigured; }
+  }catch(e){}
+  wizSf.checked=true;
+}
+
+function makeWizDraft(isExisting){
+  const today=TODAY();
+  const baseAccts=isExisting && S.accounts.length
+    ? S.accounts.map(a=>({id:a.id, name:a.name, opening:String(a.opening||0), existing:true}))
+    : [{id:'a1', name:'Checking', opening:'', existing:false},
+       {id:'a2', name:'Savings', opening:'', existing:false}];
+  const curBudgetAcct=(S.budget&&S.budget.acct&&baseAccts.some(a=>a.id===S.budget.acct))
+    ? S.budget.acct : baseAccts[0].id;
+  const hid=new Set((S.budget&&S.budget.hiddenCats)||[]);
+  const enabledCats={};
+  WIZ_STARTER_CATS.forEach(c=>{ enabledCats[c]=!hid.has(c); });
+  const customCats=isExisting ? ((S.budget&&S.budget.cats)||[]).slice() : [];
+  return {
+    theme: S.theme || DEFAULT_THEME,
+    fs: S.fs || 16,
+    accounts: baseAccts,
+    budgetAcct: curBudgetAcct,
+    incomes: isExisting ? [] : [{id:nid(), payee:'Paycheck', amt:'', freq:'biweekly', wd:5, day:1, anchor:today, acct:baseAccts[0].id, cat:'Income: Paycheck'}],
+    bills: isExisting ? [] : [
+      {id:nid(), payee:'Rent / Mortgage', amt:'', freq:'monthly', day:1, wd:1, acct:baseAccts[0].id, cat:'Monthly Bills: Rent/Mortgage'},
+      {id:nid(), payee:'Groceries', amt:'', freq:'weekly', day:1, wd:6, acct:baseAccts[0].id, cat:'Everyday Expenses: Groceries/Gas'}
+    ],
+    enabledCats,
+    customCats,
+    newCatName:'',
+    sfToken:'',
+    autoFill:true,
+    fillMonths:12
+  };
+}
+
+function openWizard(fromSettings){
+  themeOpen=false; recoOpen=false; manualRecoOpen=false; xferOpen=false; acctOpen=false; settingsOpen=false; mSideOpen=false; calFor=null;
+  const hasRealData = !!fromSettings && !S.isDemo && (S.txns.length>0 || S.setupDone);
+  wizExisting=hasRealData;
+  wizOrigLook={theme:S.theme, dark:S.dark, fs:S.fs};
+  wizStep=1;
+  wizDraft=makeWizDraft(hasRealData);
+  wizSf={checked:false, configured:false, busy:false, msg:'', ok:false, accounts:[]};
+  wizOpen=true;
+  wizCheckServerStatus().then(()=>{ if(wizOpen && wizStep===4) drawWizard(); });
+  render();
+}
+
+function closeWizard(){
+  if(!wizOpen) return;
+  if(wizOrigLook){
+    S.theme=wizOrigLook.theme; S.dark=wizOrigLook.dark; S.fs=wizOrigLook.fs;
+    applyTheme(); ROOT.style.setProperty('--fs',S.fs+'px');
+    wizOrigLook=null;
+  }
+  wizOpen=false;
+  const old=ROOT.querySelector('#wizOverlay');
+  if(old) old.remove();
+  render();
+}
+
+function buildSampleLedger(){
+  const today=TODAY();
+  const s=fresh();
+  s.theme=wizDraft?wizDraft.theme:(S.theme||DEFAULT_THEME);
+  s.fs=wizDraft?wizDraft.fs:(S.fs||16);
+  resolveTheme(s,s);
+  s.accounts=[
+    {id:'a1', name:'Main Checking', opening:2450.00, reconciledThrough:null},
+    {id:'a2', name:'Emergency Savings', opening:4200.00, reconciledThrough:null},
+    {id:'a3', name:'Rewards Card', opening:-315.40, reconciledThrough:null}
+  ];
+  s.filter='a1';
+  s.horizon=yearOut;
+  s.budget={
+    acct:'a1', start:ym(today),
+    assigned:{[ym(today)]:{
+      'Monthly Bills: Rent/Mortgage':1350,
+      'Monthly Bills: Electricity':115,
+      'Monthly Bills: Internet':65,
+      'Monthly Bills: Phone':70,
+      'Monthly Bills: Subscriptions':35,
+      'Everyday Expenses: Groceries/Gas':580,
+      'Everyday Expenses: Household':120,
+      'Everyday Expenses: Spending Money':200,
+      'Savings Goals: Emergency Fund':200
+    }},
+    cats:[], hiddenCats:[], xferEnv:{a2:'Savings Goals: Emergency Fund'}
+  };
+  s.rules=[
+    {id:nid(), payee:'Paycheck', cat:'Income: Paycheck', acct:'a1', toAcct:'', amt:1850, dir:'in', freq:'biweekly', day:1, wd:5, anchor:addDays(today,3), start:today},
+    {id:nid(), payee:'Rent', cat:'Monthly Bills: Rent/Mortgage', acct:'a1', toAcct:'', amt:1350, dir:'out', freq:'monthly', day:1, wd:1, anchor:today, start:today},
+    {id:nid(), payee:'Electric Co', cat:'Monthly Bills: Electricity', acct:'a1', toAcct:'', amt:115, dir:'out', freq:'monthly', day:15, wd:1, anchor:today, start:today},
+    {id:nid(), payee:'Fiber Internet', cat:'Monthly Bills: Internet', acct:'a1', toAcct:'', amt:65, dir:'out', freq:'monthly', day:10, wd:1, anchor:today, start:today},
+    {id:nid(), payee:'Mobile Phone', cat:'Monthly Bills: Phone', acct:'a1', toAcct:'', amt:70, dir:'out', freq:'monthly', day:18, wd:1, anchor:today, start:today},
+    {id:nid(), payee:'Groceries', cat:'Everyday Expenses: Groceries/Gas', acct:'a1', toAcct:'', amt:145, dir:'out', freq:'weekly', day:1, wd:6, anchor:today, start:today},
+    {id:nid(), payee:'Streaming Bundle', cat:'Monthly Bills: Subscriptions', acct:'a3', toAcct:'', amt:34.99, dir:'out', freq:'monthly', day:20, wd:1, anchor:today, start:today},
+    {id:nid(), payee:'Savings Transfer', cat:'Transfer', acct:'a1', toAcct:'a2', amt:200, dir:'out', freq:'monthly', day:2, wd:1, anchor:today, start:today}
+  ];
+  let o=1;
+  const past=[
+    {date:addDays(today,-12), acct:'a1', payee:'Paycheck', cat:'Income: Paycheck', memo:'Sample deposit', outflow:0, inflow:1850, cleared:true},
+    {date:addDays(today,-10), acct:'a1', payee:'Corner Market', cat:'Everyday Expenses: Groceries/Gas', memo:'Weekly groceries', outflow:138.42, inflow:0, cleared:true},
+    {date:addDays(today,-8),  acct:'a1', payee:'City Electric', cat:'Monthly Bills: Electricity', memo:'Monthly bill', outflow:112.80, inflow:0, cleared:true},
+    {date:addDays(today,-6),  acct:'a3', payee:'Fuel Stop', cat:'Everyday Expenses: Groceries/Gas', memo:'Gas fill-up', outflow:46.50, inflow:0, cleared:true},
+    {date:addDays(today,-4),  acct:'a1', payee:'Hardware Store', cat:'Everyday Expenses: Household', memo:'Supplies', outflow:34.18, inflow:0, cleared:true},
+    {date:addDays(today,-2),  acct:'a3', payee:'Neighborhood Diner', cat:'Everyday Expenses: Spending Money', memo:'Dinner out', outflow:52.75, inflow:0, cleared:true},
+    {date:addDays(today,-1),  acct:'a1', payee:'Corner Market', cat:'Everyday Expenses: Groceries/Gas', memo:'Groceries', outflow:141.15, inflow:0, cleared:true}
+  ];
+  s.txns=past.map(p=>Object.assign({id:nid(), ord:o++, edited:true}, p));
+  s.setupDone=true;
+  s.isDemo=true;
+  return s;
+}
+
+async function startSampleMode(){
+  beforeChange();
+  S=buildSampleLedger();
+  seq=S.txns.reduce((m,x)=>Math.max(m,x.ord||0),0)+1;
+  regen();
+  applyTheme();
+  ROOT.style.setProperty('--fs',S.fs+'px');
+  wizOpen=false;
+  wizToast='Sample Data loaded! Click around Register, Budget, and Reports — click "Start Real Setup" at the top whenever you are ready.';
+  await store.set(S);
+  render();
+}
+
+function wizSyncInputsFromDOM(ov){
+  if(!wizDraft || !ov) return;
+  if(wizStep===2){
+    ov.querySelectorAll('[data-wa]').forEach(row=>{
+      const i=+row.dataset.wa; const a=wizDraft.accounts[i]; if(!a) return;
+      a.name=row.querySelector('[data-waf="name"]').value;
+      a.opening=row.querySelector('[data-waf="opening"]').value;
+    });
+    const rad=ov.querySelector('input[name="wizBudgetAcct"]:checked');
+    if(rad) wizDraft.budgetAcct=rad.value;
+  }else if(wizStep===3){
+    const pull=(sel, list)=>{
+      ov.querySelectorAll(sel).forEach(row=>{
+        const i=+row.dataset.wi; const r=list[i]; if(!r) return;
+        const g=k=>{ const el=row.querySelector(`[data-wf="${k}"]`); return el?el.value:null; };
+        if(g('payee')!==null) r.payee=g('payee');
+        if(g('amt')!==null) r.amt=g('amt');
+        if(g('freq')!==null) r.freq=g('freq');
+        if(g('day')!==null) r.day=parseInt(g('day'),10)||1;
+        if(g('wd')!==null) r.wd=parseInt(g('wd'),10)||0;
+        if(g('anchor')!==null) r.anchor=g('anchor')||TODAY();
+        if(g('acct')!==null) r.acct=g('acct');
+        if(g('cat')!==null) r.cat=g('cat');
+      });
+    };
+    pull('[data-winc]', wizDraft.incomes);
+    pull('[data-wbill]', wizDraft.bills);
+  }else if(wizStep===4){
+    const tok=ov.querySelector('#wizSfTok');
+    if(tok) wizDraft.sfToken=tok.value;
+  }else if(wizStep===5){
+    const af=ov.querySelector('#wizAutoFill');
+    if(af) wizDraft.autoFill=af.checked;
+    const fm=ov.querySelector('#wizFillMonths');
+    if(fm) wizDraft.fillMonths=parseInt(fm.value,10)||12;
+  }
+}
+
+function wizParseAmt(val){
+  const s=String(val||'').replace(/[$,\s]/g,'').trim();
+  if(!s) return 0;
+  const ev=safeMathEval(s);
+  return ev!==null ? Math.round(ev*100)/100 : (parseFloat(s)||0);
+}
+
+async function finishWizard(){
+  const d=wizDraft;
+  const validAccts=d.accounts
+    .map(a=>({id:a.id, name:a.name.trim(), opening:wizParseAmt(a.opening), existing:a.existing}))
+    .filter(a=>a.name);
+  if(!validAccts.length){
+    wizStep=2; drawWizard();
+    alert('Please give at least one account a name before finishing.');
+    return;
+  }
+
+  beforeChange();
+  if(!wizExisting){
+    S=fresh();
+  }
+  S.theme=d.theme; S.fs=d.fs;
+  resolveTheme(S,S);
+  applyTheme();
+  ROOT.style.setProperty('--fs',S.fs+'px');
+
+  // Reconcile accounts list without breaking existing account IDs
+  const oldById=new Map(S.accounts.map(a=>[a.id,a]));
+  S.accounts=validAccts.map(a=>{
+    const prev=oldById.get(a.id);
+    return prev
+      ? Object.assign({}, prev, {name:a.name, opening:a.opening})
+      : {id:a.id, name:a.name, opening:a.opening, reconciledThrough:null};
+  });
+  if(!S.accounts.some(a=>a.id===S.filter)) S.filter=S.accounts[0].id;
+
+  // Budget config & starter categories
+  const B=ensureBudget();
+  B.acct=S.accounts.some(a=>a.id===d.budgetAcct)?d.budgetAcct:S.accounts[0].id;
+  if(!wizExisting) B.start=ym(TODAY());
+  B.cats=Array.from(new Set([...(B.cats||[]), ...d.customCats]));
+  B.hiddenCats=WIZ_STARTER_CATS.filter(c=>!d.enabledCats[c]);
+  mergeBudgetCats();
+
+  // Recurring rules from Step 3
+  const newRules=[];
+  const makeRule=(r, dir)=>{
+    const amt=Math.abs(wizParseAmt(r.amt));
+    const payee=(r.payee||'').trim();
+    if(!payee || amt<=0) return null;
+    const acct=S.accounts.some(a=>a.id===r.acct)?r.acct:S.accounts[0].id;
+    return {
+      id:nid(), payee, cat:r.cat||(dir==='in'?'Income: Paycheck':'Uncategorized'),
+      acct, toAcct:'', amt, dir,
+      freq:r.freq||'monthly',
+      day:Math.min(31,Math.max(1,parseInt(r.day,10)||1)),
+      wd:Math.min(6,Math.max(0,parseInt(r.wd,10)||0)),
+      anchor:r.anchor||TODAY(),
+      start:TODAY()
+    };
+  };
+  d.incomes.forEach(r=>{ const x=makeRule(r,'in'); if(x) newRules.push(x); });
+  d.bills.forEach(r=>{ const x=makeRule(r,'out'); if(x) newRules.push(x); });
+
+  if(!wizExisting){
+    S.rules=newRules.length?newRules:[blankRule()];
+  }else if(newRules.length){
+    S.rules=S.rules.filter(r=>r.payee||r.amt>0).concat(newRules);
+  }
+
+  let addedRows=0;
+  if(d.autoFill && newRules.length){
+    const targetH=horizonMonthsOut(d.fillMonths||12);
+    if(!wizExisting || parse(targetH)>parse(S.horizon)) S.horizon=targetH;
+    const res=regen();
+    addedRows=res.added||0;
+  }
+
+  S.setupDone=true;
+  S.isDemo=false;
+  wizOpen=false;
+  wizToast=addedRows>0
+    ? `You're all set! Cashline filled in ${addedRows} upcoming paycheck and bill rows so you can see your future balance.`
+    : `You're all set! Click "+ Add Transaction" to record spending, or open "Recurring" anytime to add bills.`;
+
+  await store.set(S);
+  render();
+}
+
+function drawWizard(){
+  const existing=ROOT.querySelector('#wizOverlay');
+  if(existing) existing.remove();
+  if(!wizOpen || !wizDraft) return;
+
+  const d=wizDraft;
+  const ov=document.createElement('div');
+  ov.id='wizOverlay';
+  ov.className='wiz-wrap';
+  ov.addEventListener('click',e=>e.stopPropagation());
+
+  const stepLabels=['1. Look','2. Accounts','3. Bills','4. Bank Sync','5. Finish'];
+  const acctOpts=(sel)=>d.accounts.map(a=>`<option value="${esc(a.id)}"${a.id===sel?' selected':''}>${esc(a.name||'Account')}</option>`).join('');
+  const billCats=CATS.filter(c=>c!=='Transfer'&&!isIncCat(c)&&c!=='Income');
+  const incCats=CATS.filter(c=>isIncCat(c)||c==='Income');
+
+  let bodyHTML='';
+  if(wizStep===1){
+    bodyHTML=`
+      <div>
+        <h2 class="wiz-h2">${wizExisting?'Cashline Setup Wizard':'Welcome to Cashline'}</h2>
+        <p class="wiz-lead">${wizExisting
+          ?'Update your look, add accounts or bills, or connect bank sync. Your existing transactions and balances stay safe.'
+          :'Your private, self-hosted checkbook and budget — everything stays right on your own machine. Let\'s get you running in about 2 minutes.'}</p>
+      </div>
+      ${wizExisting?'':`<div class="wiz-demo-box">
+        <div><b>Just want to look around first?</b><span>Load realistic fake numbers to test the register, budget, and reports — wipe them in one click anytime.</span></div>
+        <button type="button" id="wizTryDemo" class="wiz-btn">Try with Sample Data</button>
+      </div>`}
+      <div class="wiz-sec">
+        <div class="wiz-sec-h">Pick a Color Theme</div>
+        <div class="wiz-th-grid">
+          ${THEMES.map(t=>`<button type="button" class="wiz-th${t.id===d.theme?' on':''}" data-wth="${t.id}">
+            <span class="th-sw" aria-hidden="true">${t.swatches.map(c=>`<i style="background:${c}"></i>`).join('')}</span>
+            <span class="th-meta"><span class="th-name">${esc(t.name)}</span><span class="th-sub">${esc(t.sub)}</span></span>
+          </button>`).join('')}
+        </div>
+      </div>
+      <div class="wiz-sec">
+        <div class="wiz-sec-h">Pick a Comfortable Text Size</div>
+        <div class="wiz-pill-row">
+          ${[[14,'Compact'],[16,'Normal'],[18,'Comfortable'],[21,'Large'],[24,'Extra Large']].map(([sz,lbl])=>
+            `<button type="button" class="wiz-pill${d.fs===sz?' on':''}" data-wfs="${sz}">${lbl} (${sz}px)</button>`).join('')}
+        </div>
+        <div class="wiz-fs-row">
+          <span class="dim" style="font-size:14px">Fine-tune:</span>
+          <input type="range" id="wizFsRange" min="12" max="26" value="${d.fs}" style="flex:1;max-width:260px;accent-color:var(--accent)">
+          <b id="wizFsVal" class="num">${d.fs}px</b>
+        </div>
+      </div>`;
+  }else if(wizStep===2){
+    bodyHTML=`
+      <div>
+        <h2 class="wiz-h2">Your Accounts</h2>
+        <p class="wiz-lead">Add the checking, savings, or credit card accounts you want to track along with today's balance. You can add more anytime.</p>
+      </div>
+      <div class="wiz-note"><b>Credit card tip:</b> Enter what you currently owe as a negative number (like <b>-350.00</b>), or leave <b>0</b> if paid off. Pick one account as your <b>Main Budget</b> account for envelope budgeting.</div>
+      <div class="wiz-row-list">
+        ${d.accounts.map((a,i)=>`<div class="wiz-item acct-row" data-wa="${i}">
+          <div class="wiz-fld"><label>Account Name</label><input data-waf="name" value="${esc(a.name)}" placeholder="e.g. Main Checking"></div>
+          <div class="wiz-fld"><label>Current Balance ($)</label><input class="num" data-waf="opening" value="${esc(a.opening)}" placeholder="0.00"></div>
+          <label class="wiz-rad" title="Use this account for monthly envelope budgeting"><input type="radio" name="wizBudgetAcct" value="${esc(a.id)}"${d.budgetAcct===a.id?' checked':''}> Main Budget</label>
+          <button type="button" class="wiz-del" data-wadel="${i}" ${d.accounts.length<=1||a.existing?'disabled title="Keep at least one account"':'title="Remove account"'}>&times;</button>
+        </div>`).join('')}
+      </div>
+      <div class="wiz-pill-row">
+        <button type="button" class="wiz-pill" data-waadd="Checking">+ Checking</button>
+        <button type="button" class="wiz-pill" data-waadd="Savings">+ Savings</button>
+        <button type="button" class="wiz-pill" data-waadd="Credit Card">+ Credit Card</button>
+        <button type="button" class="wiz-pill" data-waadd="Emergency Fund">+ Emergency Fund</button>
+      </div>`;
+  }else if(wizStep===3){
+    const freqTimeField=(r)=>{
+      if(r.freq==='weekly') return `<div class="wiz-fld"><label>Day of Week</label><select data-wf="wd">${DOW.map((n,idx)=>`<option value="${idx}"${+r.wd===idx?' selected':''}>${n}</option>`).join('')}</select></div>`;
+      if(r.freq==='biweekly') return `<div class="wiz-fld"><label>Next Date</label><input type="date" data-wf="anchor" value="${esc(r.anchor||TODAY())}"></div>`;
+      if(r.freq==='lastday') return `<div class="wiz-fld"><label>Timing</label><input value="Last day" disabled></div>`;
+      return `<div class="wiz-fld"><label>Day of Month</label><input type="number" min="1" max="31" data-wf="day" value="${esc(r.day||1)}"></div>`;
+    };
+    bodyHTML=`
+      <div>
+        <h2 class="wiz-h2">Paychecks &amp; Regular Bills</h2>
+        <p class="wiz-lead">Enter your paycheck and your biggest repeating bills so Cashline can map out your future balance automatically. Leave any row blank to skip it.</p>
+      </div>
+      ${wizExisting && S.rules.filter(r=>r.payee||r.amt>0).length?`<div class="wiz-note">You already have <b>${S.rules.filter(r=>r.payee||r.amt>0).length} recurring item(s)</b> saved. Anything you enter below will be added alongside them.</div>`:''}
+      <div class="wiz-sec">
+        <div class="wiz-sec-h">Income / Paychecks</div>
+        <div class="wiz-row-list">
+          ${d.incomes.map((r,i)=>`<div class="wiz-item bill-row" data-winc="${i}" data-wi="${i}">
+            <div class="wiz-fld"><label>Income Name</label><input data-wf="payee" value="${esc(r.payee)}" placeholder="e.g. Paycheck"></div>
+            <div class="wiz-fld"><label>Amount ($)</label><input class="num" data-wf="amt" value="${esc(r.amt)}" placeholder="0.00"></div>
+            <div class="wiz-fld"><label>How Often</label><select data-wf="freq">
+              <option value="biweekly"${r.freq==='biweekly'?' selected':''}>Every 2 weeks</option>
+              <option value="weekly"${r.freq==='weekly'?' selected':''}>Every week</option>
+              <option value="monthly"${r.freq==='monthly'?' selected':''}>Monthly</option>
+            </select></div>
+            ${freqTimeField(r)}
+            <div class="wiz-fld"><label>Deposit Into</label><select data-wf="acct">${acctOpts(r.acct)}</select></div>
+            <button type="button" class="wiz-del" data-windel="${i}" title="Remove">&times;</button>
+          </div>`).join('')}
+        </div>
+        <div><button type="button" class="wiz-pill" id="wizAddInc">+ Add Income / Paycheck</button></div>
+      </div>
+      <div class="wiz-sec">
+        <div class="wiz-sec-h">Main Regular Bills</div>
+        <div class="wiz-pill-row">
+          ${WIZ_BILL_PRESETS.map((p,idx)=>`<button type="button" class="wiz-pill" data-wbpre="${idx}">+ ${esc(p.label)}</button>`).join('')}
+        </div>
+        <div class="wiz-row-list">
+          ${d.bills.map((r,i)=>`<div class="wiz-item bill-row" data-wbill="${i}" data-wi="${i}">
+            <div class="wiz-fld"><label>Bill Name</label><input data-wf="payee" value="${esc(r.payee)}" placeholder="e.g. Electric Bill"></div>
+            <div class="wiz-fld"><label>Amount ($)</label><input class="num" data-wf="amt" value="${esc(r.amt)}" placeholder="0.00"></div>
+            <div class="wiz-fld"><label>How Often</label><select data-wf="freq">
+              <option value="monthly"${r.freq==='monthly'?' selected':''}>Monthly</option>
+              <option value="weekly"${r.freq==='weekly'?' selected':''}>Weekly</option>
+              <option value="biweekly"${r.freq==='biweekly'?' selected':''}>Every 2 weeks</option>
+              <option value="lastday"${r.freq==='lastday'?' selected':''}>Last day of month</option>
+            </select></div>
+            ${freqTimeField(r)}
+            <div class="wiz-fld"><label>Category</label><select data-wf="cat">${billCats.map(c=>`<option value="${esc(c)}"${r.cat===c?' selected':''}>${esc(c.includes(': ')?c.split(': ')[1]:c)}</option>`).join('')}</select></div>
+            <button type="button" class="wiz-del" data-wbdel="${i}" title="Remove">&times;</button>
+          </div>`).join('')}
+        </div>
+        <div><button type="button" class="wiz-pill" id="wizAddBill">+ Add Custom Bill</button></div>
+      </div>`;
+  }else if(wizStep===4){
+    bodyHTML=`
+      <div>
+        <h2 class="wiz-h2">Optional Bank Sync (SimpleFIN)</h2>
+        <p class="wiz-lead">Cashline works completely offline by hand. If you want automatic bank transaction downloads without giving Cashline your bank password, you can connect <b>SimpleFIN Bridge</b> (~$1.50/mo).</p>
+      </div>
+      ${store.mode!=='server'
+        ? `<div class="wiz-note">You opened Cashline directly as a local file without its background server. Everything else works in your browser, and you can connect bank sync later if you run Cashline with the installer. Hit <b>Next</b> to keep going!</div>`
+        : `${wizSf.configured?`<div class="wiz-note ok">
+            <b>Bank sync is connected &#10003;</b> Your access link is saved privately on the server and never sent to the browser.
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <button type="button" id="wizSfTest" class="wiz-btn" ${wizSf.busy?'disabled':''}>${wizSf.busy?'Testing...':'Test Connection'}</button>
+              <button type="button" id="wizSfClear" class="wiz-btn wiz-del" ${wizSf.busy?'disabled':''}>Disconnect</button>
+            </div>
+          </div>`:''}
+          <div class="wiz-sec">
+            <div class="wiz-sec-h">${wizSf.configured?'Replace SimpleFIN Connection':'Connect SimpleFIN Bridge'}</div>
+            <div class="wiz-note" style="font-size:14.5px">
+              <b>How to get a Setup Token (takes 1 minute):</b><br>
+              1. Go to <b>beta-bridge.simplefin.org</b> and link your bank.<br>
+              2. Click <b>Apps &rarr; New Connection</b> to get a one-time Setup Token.<br>
+              3. Paste that token below and click <b>Connect &amp; Test</b> — Cashline claims and saves it securely for you.
+            </div>
+            <div class="wiz-fld">
+              <label>SimpleFIN Setup Token</label>
+              <input id="wizSfTok" value="${esc(d.sfToken)}" placeholder="Paste your SimpleFIN Setup Token here (or leave blank to skip)">
+            </div>
+            <div>
+              <button type="button" id="wizSfGo" class="wiz-btn primary" ${wizSf.busy?'disabled':''}>${wizSf.busy?'Connecting...':'Connect & Test'}</button>
+            </div>
+          </div>
+          ${wizSf.msg?`<div class="wiz-note ${wizSf.ok?'ok':'err'}">${esc(wizSf.msg)}${wizSf.accounts.length?`<div style="margin-top:6px;font-size:14px">Found accounts: <b>${wizSf.accounts.map(a=>esc(a.name)).join(', ')}</b></div>`:''}</div>`:''}`
+      }`;
+  }else if(wizStep===5){
+    const groups=[];
+    WIZ_STARTER_CATS.forEach(c=>{
+      const g=c.split(': ')[0];
+      let G=groups.find(x=>x.g===g); if(!G) groups.push(G={g, items:[]});
+      G.items.push(c);
+    });
+    const validAccts=d.accounts.filter(a=>a.name.trim());
+    const totalBal=validAccts.reduce((s,a)=>s+wizParseAmt(a.opening),0);
+    const validInc=d.incomes.filter(r=>r.payee.trim()&&Math.abs(wizParseAmt(r.amt))>0).length;
+    const validBills=d.bills.filter(r=>r.payee.trim()&&Math.abs(wizParseAmt(r.amt))>0).length;
+    const activeCats=WIZ_STARTER_CATS.filter(c=>d.enabledCats[c]).length + d.customCats.length;
+    bodyHTML=`
+      <div>
+        <h2 class="wiz-h2">Starter Categories &amp; Final Check</h2>
+        <p class="wiz-lead">Uncheck any budget categories you don't need, add your own if you like, and hit Finish to launch Cashline.</p>
+      </div>
+      <div class="wiz-sec">
+        <div class="wiz-sec-h">Starter Budget Categories</div>
+        ${groups.map(G=>`<div class="wiz-cat-grp">
+          <div class="wiz-cat-gh">${esc(G.g)}</div>
+          <div class="wiz-cat-grid">
+            ${G.items.map(c=>`<label class="wiz-cat-chip${d.enabledCats[c]?' on':''}">
+              <input type="checkbox" data-wcat="${esc(c)}"${d.enabledCats[c]?' checked':''}>
+              <span>${esc(c.split(': ')[1]||c)}</span>
+            </label>`).join('')}
+          </div>
+        </div>`).join('')}
+        ${d.customCats.length?`<div class="wiz-cat-grp"><div class="wiz-cat-gh">Your Custom Categories</div><div class="wiz-cat-grid">
+          ${d.customCats.map((c,i)=>`<span class="wiz-cat-chip on">${esc(c)} <button type="button" data-wcdel="${i}" style="border:0;background:transparent;color:var(--neg);padding:0 2px;font-weight:800">&times;</button></span>`).join('')}
+        </div></div>`:''}
+        <div style="display:flex;gap:8px;max-width:440px">
+          <input id="wizNewCat" value="${esc(d.newCatName)}" placeholder="Add a custom category (e.g. Pets, Childcare)" style="flex:1;padding:9px 11px;font-size:15px;border-radius:8px">
+          <button type="button" id="wizAddCatBtn" class="wiz-btn">Add</button>
+        </div>
+      </div>
+      <div class="wiz-sec">
+        <div class="wiz-sec-h">Summary</div>
+        <div class="wiz-sum-grid">
+          <div class="wiz-sum-card"><div class="sk">Accounts</div><div class="sv">${validAccts.length} account${validAccts.length===1?'':'s'} (${money(totalBal)} total)</div></div>
+          <div class="wiz-sum-card"><div class="sk">Recurring Items</div><div class="sv">${validInc} paycheck${validInc===1?'':'s'}, ${validBills} bill${validBills===1?'':'s'}</div></div>
+          <div class="wiz-sum-card"><div class="sk">Bank Sync</div><div class="sv">${wizSf.configured?'Connected via SimpleFIN':'Manual tracking (can add anytime)'}</div></div>
+          <div class="wiz-sum-card"><div class="sk">Look &amp; Categories</div><div class="sv">${esc((THEMES.find(t=>t.id===d.theme)||THEMES[0]).name)}, ${d.fs}px &middot; ${activeCats} categories</div></div>
+        </div>
+        <label class="wiz-rad" style="justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px">
+          <span style="display:flex;align-items:center;gap:8px">
+            <input type="checkbox" id="wizAutoFill"${d.autoFill?' checked':''}>
+            <span>Automatically fill my upcoming paychecks &amp; bills into the calendar</span>
+          </span>
+          <select id="wizFillMonths" style="padding:6px 10px;font-size:14px;border-radius:7px">
+            <option value="6"${d.fillMonths===6?' selected':''}>Next 6 months</option>
+            <option value="12"${d.fillMonths===12?' selected':''}>Next 1 year (Recommended)</option>
+          </select>
+        </label>
+      </div>`;
+  }
+
+  ov.innerHTML=`
+    <div class="wiz-card" role="dialog" aria-modal="true" aria-label="Cashline Setup Wizard">
+      <div class="wiz-hd">
+        <div class="wiz-top">
+          <div class="wiz-brand"><span>Cashline</span><span class="wiz-badge">Setup Wizard</span></div>
+          ${wizExisting?`<button type="button" id="wizCloseTop" class="wiz-x">Close</button>`:`<span class="dim" style="font-size:14px;font-weight:700">Step ${wizStep} of 5</span>`}
+        </div>
+        <div class="wiz-steps">
+          ${stepLabels.map((lbl,idx)=>{
+            const n=idx+1, cls=n===wizStep?'on':(n<wizStep?'done':'');
+            return `<button type="button" class="wiz-st ${cls}" data-wstep="${n}"><span class="wn">${n<wizStep?'&#10003;':n}</span><span class="wl">${esc(lbl.slice(3))}</span></button>`;
+          }).join('')}
+        </div>
+      </div>
+      <div class="wiz-body">${bodyHTML}</div>
+      <div class="wiz-ft">
+        <div class="wiz-ft-l">
+          ${wizStep>1?`<button type="button" id="wizBack" class="wiz-btn">&larr; Back</button>`:''}
+          ${!wizExisting && wizStep===1?`<button type="button" id="wizSkipBlank" class="wiz-link">Skip &amp; start blank</button>`:''}
+        </div>
+        <div class="wiz-ft-r">
+          ${wizStep===4 && !wizSf.configured?`<button type="button" id="wizSkipSf" class="wiz-btn">Skip for now &rarr;</button>`:''}
+          ${wizStep<5
+            ? `<button type="button" id="wizNext" class="wiz-btn primary">${wizStep===4&&!wizSf.configured?'Continue':'Next &rarr;'}</button>`
+            : `<button type="button" id="wizFinish" class="wiz-btn primary">Finish &amp; Open Cashline</button>`}
+        </div>
+      </div>
+    </div>`;
+  ROOT.appendChild(ov);
+
+  const goStep=n=>{ wizSyncInputsFromDOM(ov); wizStep=n; drawWizard(); };
+  ov.querySelectorAll('[data-wstep]').forEach(b=>b.onclick=()=>goStep(+b.dataset.wstep));
+  if(ov.querySelector('#wizCloseTop')) ov.querySelector('#wizCloseTop').onclick=closeWizard;
+  if(ov.querySelector('#wizBack')) ov.querySelector('#wizBack').onclick=()=>goStep(wizStep-1);
+  if(ov.querySelector('#wizNext')) ov.querySelector('#wizNext').onclick=()=>goStep(wizStep+1);
+  if(ov.querySelector('#wizSkipSf')) ov.querySelector('#wizSkipSf').onclick=()=>goStep(5);
+  if(ov.querySelector('#wizSkipBlank')) ov.querySelector('#wizSkipBlank').onclick=async()=>{
+    S.setupDone=true; wizOpen=false; await store.set(S); render();
+  };
+  if(ov.querySelector('#wizFinish')) ov.querySelector('#wizFinish').onclick=()=>{
+    wizSyncInputsFromDOM(ov); finishWizard();
+  };
+
+  // Step 1 handlers
+  if(wizStep===1){
+    if(ov.querySelector('#wizTryDemo')) ov.querySelector('#wizTryDemo').onclick=startSampleMode;
+    ov.querySelectorAll('[data-wth]').forEach(b=>b.onclick=()=>{
+      d.theme=b.dataset.wth; S.theme=d.theme; applyTheme(); drawWizard();
+    });
+    const setFs=sz=>{
+      d.fs=sz; S.fs=sz; ROOT.style.setProperty('--fs',sz+'px'); drawWizard();
+    };
+    ov.querySelectorAll('[data-wfs]').forEach(b=>b.onclick=()=>setFs(+b.dataset.wfs));
+    const rng=ov.querySelector('#wizFsRange');
+    if(rng) rng.oninput=e=>{
+      d.fs=+e.target.value; S.fs=d.fs; ROOT.style.setProperty('--fs',d.fs+'px');
+      const v=ov.querySelector('#wizFsVal'); if(v) v.textContent=d.fs+'px';
+    };
+  }
+
+  // Step 2 handlers
+  if(wizStep===2){
+    ov.querySelectorAll('[data-waadd]').forEach(b=>b.onclick=()=>{
+      wizSyncInputsFromDOM(ov);
+      const nextN=d.accounts.reduce((m,a)=>{ const k=/^a(\d+)$/.exec(a.id); return k?Math.max(m,+k[1]):m; },0)+1;
+      const base=b.dataset.waadd;
+      const sameCount=d.accounts.filter(a=>a.name.toLowerCase().startsWith(base.toLowerCase())).length;
+      d.accounts.push({id:'a'+nextN, name:sameCount?`${base} ${sameCount+1}`:base, opening:'', existing:false});
+      drawWizard();
+    });
+    ov.querySelectorAll('[data-wadel]').forEach(b=>b.onclick=()=>{
+      wizSyncInputsFromDOM(ov);
+      const i=+b.dataset.wadel;
+      if(d.accounts.length<=1 || d.accounts[i].existing) return;
+      const removed=d.accounts.splice(i,1)[0];
+      if(d.budgetAcct===removed.id) d.budgetAcct=d.accounts[0].id;
+      drawWizard();
+    });
+  }
+
+  // Step 3 handlers
+  if(wizStep===3){
+    const defAcct=d.accounts[0]?d.accounts[0].id:'a1';
+    ov.querySelectorAll('[data-wf="freq"]').forEach(sel=>sel.onchange=()=>{
+      wizSyncInputsFromDOM(ov); drawWizard();
+    });
+    const addInc=ov.querySelector('#wizAddInc');
+    if(addInc) addInc.onclick=()=>{
+      wizSyncInputsFromDOM(ov);
+      d.incomes.push({id:nid(), payee:'Partner Paycheck', amt:'', freq:'biweekly', wd:5, day:1, anchor:TODAY(), acct:defAcct, cat:'Income: Partner'});
+      drawWizard();
+    };
+    ov.querySelectorAll('[data-windel]').forEach(b=>b.onclick=()=>{
+      wizSyncInputsFromDOM(ov); d.incomes.splice(+b.dataset.windel,1); drawWizard();
+    });
+    ov.querySelectorAll('[data-wbpre]').forEach(b=>b.onclick=()=>{
+      wizSyncInputsFromDOM(ov);
+      const p=WIZ_BILL_PRESETS[+b.dataset.wbpre];
+      d.bills.push({id:nid(), payee:p.payee, amt:'', freq:p.freq, day:p.day||1, wd:p.wd||1, anchor:TODAY(), acct:defAcct, cat:p.cat});
+      drawWizard();
+    });
+    const addBill=ov.querySelector('#wizAddBill');
+    if(addBill) addBill.onclick=()=>{
+      wizSyncInputsFromDOM(ov);
+      d.bills.push({id:nid(), payee:'', amt:'', freq:'monthly', day:1, wd:1, anchor:TODAY(), acct:defAcct, cat:'Monthly Bills: Subscriptions'});
+      drawWizard();
+    };
+    ov.querySelectorAll('[data-wbdel]').forEach(b=>b.onclick=()=>{
+      wizSyncInputsFromDOM(ov); d.bills.splice(+b.dataset.wbdel,1); drawWizard();
+    });
+  }
+
+  // Step 4 handlers
+  if(wizStep===4 && store.mode==='server'){
+    const callSf=async(body, okText)=>{
+      wizSyncInputsFromDOM(ov);
+      wizSf.busy=true; wizSf.msg=''; drawWizard();
+      try{
+        const r=await fetch('./api/setup/simplefin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        const j=await r.json();
+        wizSf.busy=false;
+        if(r.ok && j.ok){
+          wizSf.configured=!!j.configured;
+          wizSf.ok=true;
+          wizSf.accounts=j.accounts||[];
+          wizSf.msg=okText;
+          if(body.setupToken) d.sfToken='';
+        }else{
+          wizSf.ok=false; wizSf.accounts=[];
+          wizSf.msg=j.error||'SimpleFIN check failed.';
+        }
+      }catch(e){
+        wizSf.busy=false; wizSf.ok=false; wizSf.accounts=[];
+        wizSf.msg='Could not reach the Cashline server.';
+      }
+      if(wizOpen && wizStep===4) drawWizard();
+    };
+    const go=ov.querySelector('#wizSfGo');
+    if(go) go.onclick=()=>callSf({setupToken:(ov.querySelector('#wizSfTok').value||'').trim()}, 'Connected! SimpleFIN is ready to sync.');
+    const tst=ov.querySelector('#wizSfTest');
+    if(tst) tst.onclick=()=>callSf({testOnly:true}, 'Connection works! SimpleFIN responded normally.');
+    const clr=ov.querySelector('#wizSfClear');
+    if(clr) clr.onclick=()=>{
+      if(confirm('Disconnect SimpleFIN bank sync? Your existing transactions stay untouched.'))
+        callSf({clear:true}, 'Bank sync disconnected.');
+    };
+  }
+
+  // Step 5 handlers
+  if(wizStep===5){
+    ov.querySelectorAll('[data-wcat]').forEach(chk=>chk.onchange=()=>{
+      d.enabledCats[chk.dataset.wcat]=chk.checked;
+      chk.closest('.wiz-cat-chip').classList.toggle('on',chk.checked);
+    });
+    const addCat=()=>{
+      const inp=ov.querySelector('#wizNewCat');
+      const v=(inp.value||'').trim();
+      if(!v) return;
+      const full=v.includes(': ')?v:('Everyday Expenses: '+v);
+      if(!d.customCats.includes(full) && !CATS.includes(full)) d.customCats.push(full);
+      d.newCatName='';
+      wizSyncInputsFromDOM(ov);
+      drawWizard();
+    };
+    if(ov.querySelector('#wizAddCatBtn')) ov.querySelector('#wizAddCatBtn').onclick=addCat;
+    if(ov.querySelector('#wizNewCat')) ov.querySelector('#wizNewCat').onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); addCat(); } };
+    ov.querySelectorAll('[data-wcdel]').forEach(b=>b.onclick=()=>{
+      wizSyncInputsFromDOM(ov); d.customCats.splice(+b.dataset.wcdel,1); drawWizard();
+    });
+  }
 }
 
 function wireAccountDrag(){
@@ -6314,6 +7199,17 @@ function wireTable(){
   if($('#sideToggle')) $('#sideToggle').onclick=()=>{ acctReorder=false; if(isMobile()){ mSideOpen=false; render(); } else { setSideCollapsed(true); render(); } };
   if($('#sideOpenBtn')) $('#sideOpenBtn').onclick=()=>{ setSideCollapsed(false); render(); };
   if($('#mAcctBtn')) $('#mAcctBtn').onclick=e=>{ e.stopPropagation(); mSideOpen=!mSideOpen; if(!mSideOpen) acctReorder=false; render(); };
+  if($('#demoRealBtn')) $('#demoRealBtn').onclick=()=>{
+    if(confirm('Clear the sample numbers and start setting up your real Cashline budget?')){
+      S=fresh(); wizToast=''; openWizard(false);
+    }
+  };
+  if($('#demoClearBtn')) $('#demoClearBtn').onclick=async()=>{
+    if(confirm('Clear all sample data and start with a clean empty ledger?')){
+      S=fresh(); S.setupDone=true; wizToast=''; await store.set(S); render();
+    }
+  };
+  if($('#wizToastX')) $('#wizToastX').onclick=()=>{ wizToast=''; render(); };
   if($('#mBackdrop')) $('#mBackdrop').onclick=()=>{ mSideOpen=false; acctReorder=false; render(); };
   if($('#themeBtn')) $('#themeBtn').onclick=e=>{e.stopPropagation(); themeOpen?closeThemePicker():openThemePicker();};
   if($('#settingsBtn')) $('#settingsBtn').onclick=e=>{e.stopPropagation(); settingsOpen?closeSettings():openSettings();};
@@ -6580,7 +7476,7 @@ window.addEventListener('hashchange',async()=>{
 
 document.addEventListener('click',()=>{closeCal();closeReco();closeManualReco();closeXfer();closeAcct();closeSettings();closeThemePicker();});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeCal();closeReco();closeManualReco();closeXfer();closeAcct();closeSettings();closeThemePicker();if(acctReorder){acctReorder=false;render();}if(mSideOpen){mSideOpen=false;render();}if(mEditId){closeMobileEdit();}}
+  if(e.key==='Escape'){if(wizOpen&&wizExisting){closeWizard();return;}closeCal();closeReco();closeManualReco();closeXfer();closeAcct();closeSettings();closeThemePicker();if(acctReorder){acctReorder=false;render();}if(mSideOpen){mSideOpen=false;render();}if(mEditId){closeMobileEdit();}}
   const inField=document.activeElement&&
     ['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName);
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!inField){ e.preventDefault(); undo(); }
@@ -6597,6 +7493,7 @@ ROOT.addEventListener('scroll',e=>{
 (async()=>{
   await store.test();
   const v=await store.get();
+  const isFreshInstall = !(v && v.accounts);
   if(v&&v.accounts){S=Object.assign(fresh(),v);resolveTheme(S,v);seq=S.txns.reduce((m,x)=>Math.max(m,x.ord||0),0)+1;}else{resolveTheme(S,null);}
   mergeBudgetCats();
   S.showChart=false;
@@ -6604,7 +7501,7 @@ ROOT.addEventListener('scroll',e=>{
      it was last set. Re-sync it forward to "today+1yr" on every load so it
      never falls behind; a horizon manually pushed further out than that is
      left alone. */
-  if(parse(S.horizon)<parse(yearOut)){ S.horizon=yearOut; save(); }
+  if(parse(S.horizon)<parse(yearOut)){ S.horizon=yearOut; if(!isFreshInstall) save(); }
   if(REPORTS){
     const st=ss.get('rep');
     if(st){ repMonth=st.repMonth||null; incSel=st.incSel||null; spGroup=st.spGroup||null; spCat=st.spCat||null; spView=st.spView||'month'; repTab=st.repTab||'overview'; spMode=st.spMode||'cat'; spPayee=st.spPayee||null; }
@@ -6632,6 +7529,10 @@ ROOT.addEventListener('scroll',e=>{
       const f=ss.get('from'); jumpFrom=PAGES.some(p=>p[0]===f&&f)?f:'#reports';
       render(); jump(tx.id); return;
     }
+  }
+  if(isFreshInstall && !S.setupDone){
+    openWizard(false);
+    return;
   }
   render();
 })();

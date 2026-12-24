@@ -1,0 +1,9 @@
+services:
+  cashline:
+    build: .
+    container_name: cashline
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./data:/data
